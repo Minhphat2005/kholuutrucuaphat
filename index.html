@@ -466,7 +466,7 @@
       }
       .top a:first-child {
         margin-right: auto;
-        font: italic bold 24px Georgia;
+        font: italic bold 24px system-ui;
         border: 0;
         color: var(--rose);
       }
@@ -484,7 +484,7 @@
       .bigdate,
       .num,
       .person h2 {
-        font-family: Georgia, "Times New Roman", serif;
+        font-family: system-ui, "Segoe UI", Arial, sans-serif;
       }
       h1 {
         color: inherit;
@@ -502,7 +502,7 @@
         font-weight: 500;
       }
       .hero p {
-        font: italic 20px/1.6 Georgia;
+        font: italic 20px/1.6 system-ui;
       }
       .panel {
         border: 1px solid var(--line);
@@ -532,7 +532,7 @@
         transform: scaleX(-1);
       }
       .tet h2 {
-        font: normal clamp(30px, 5vw, 48px) Georgia;
+        font: normal clamp(30px, 5vw, 48px) system-ui;
         margin: 12px 0;
       }
       .tet summary {
@@ -549,7 +549,7 @@
       .tet p {
         max-width: 530px;
         margin: 20px auto 0;
-        font: 20px/1.65 Georgia;
+        font: 20px/1.65 system-ui;
       }
       .tet small {
         letter-spacing: 4px;
@@ -656,6 +656,203 @@
         * {
           animation: none !important;
           scroll-behavior: auto !important;
+        }
+      }
+    </style>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        overflow-x: visible;
+      }
+      h1,
+      h2,
+      h3,
+      .names,
+      .hero p,
+      .quote {
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+        line-height: 1.28;
+      }
+      h1 {
+        letter-spacing: -0.035em;
+      }
+      .title {
+        font-size: clamp(22px, 3vw, 29px);
+        letter-spacing: -0.025em;
+      }
+      .tet {
+        padding: clamp(44px, 6vw, 64px) clamp(17px, 4vw, 44px) 32px;
+        background:
+          radial-gradient(ellipse at top, #c33837, transparent 72%),
+          linear-gradient(145deg, #8d112a, #660d22);
+        outline-color: #ffcf7977;
+      }
+      .tet svg {
+        width: 22%;
+        max-width: 184px;
+        pointer-events: none;
+      }
+      .tet small,
+      .albumTag {
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        font-weight: 700;
+      }
+      .tet h2 {
+        font-size: clamp(25px, 4.5vw, 42px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.35;
+        margin: 12px auto 22px;
+      }
+      .tet summary {
+        background: linear-gradient(#ffe9b2, #ffcf7d);
+        box-shadow: 0 4px 14px #46061544;
+        font-size: 16px;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details:not([open]) summary span + span,
+      details[open] summary span:first-child {
+        display: none;
+      }
+      .wish {
+        background: #fff6e5;
+        color: #55252a;
+        text-align: left;
+        max-width: 650px;
+        margin: 26px auto 0;
+        padding: clamp(18px, 4vw, 40px);
+        border-radius: 14px;
+        box-shadow: 0 9px 24px #3e091e40;
+        border: 1px solid #ffda93;
+      }
+      .wish h3 {
+        color: #9a1f33;
+        margin: 0;
+        font-size: clamp(19px, 3vw, 24px);
+      }
+      .wish p {
+        font:
+          400 clamp(16px, 1.8vw, 18px)/1.75 system-ui,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        max-width: none;
+        margin: 16px 0 0;
+        text-wrap: pretty;
+      }
+      .wish .signature {
+        text-align: right;
+        color: #94243a;
+      }
+      .signature strong {
+        font-size: 23px;
+      }
+      .albumTag {
+        color: var(--rose);
+      }
+      #shared h2 {
+        margin: 9px auto 22px;
+      }
+      #notice {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      #sharedPhotos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+      #sharedPhotos button {
+        width: calc((100% - 28px) / 3);
+        border: 1px solid var(--line);
+        box-shadow: 0 6px 18px #0002;
+        border-radius: 16px;
+      }
+      #sharedPhotos button:only-child {
+        width: min(100%, 380px);
+        aspect-ratio: 4/3;
+      }
+      #sharedPhotos button:only-child img {
+        object-fit: contain;
+      }
+      #refresh,
+      #logout {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+      #login:not([hidden]) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+      }
+      #login input {
+        min-width: 0;
+        flex: 1 1 190px;
+      }
+      #preview {
+        max-height: 92dvh;
+        overflow: auto;
+      }
+      #preview img {
+        height: min(65dvh, 650px);
+      }
+      @media (max-width: 650px) {
+        #sharedPhotos button {
+          width: calc(50% - 7px);
+        }
+        #login input,
+        #login button {
+          flex: 1 1 100%;
+          margin: 0;
+          max-width: 100%;
+        }
+        #account .btn,
+        #preview .btn {
+          padding: 11px 12px;
+          font-size: 14px;
+        }
+        #upload {
+          display: block;
+          margin: 0 auto 6px;
+          width: 100%;
+        }
+        .tet svg {
+          width: 25%;
+        }
+        .tet h2 {
+          max-width: 85%;
+        }
+        .num {
+          font-size: clamp(21px, 7vw, 34px);
+        }
+        .unit {
+          min-width: 0;
+        }
+        .top a:first-child {
+          font-size: 17px;
+          padding: 3px;
+        }
+        .top {
+          gap: 3px;
+        }
+        .modalbox {
+          padding: 20px;
+        }
+        .btn {
+          max-width: 100%;
         }
       }
     </style>
@@ -1228,22 +1425,34 @@
             />
             <circle r="5" fill="#ec992b" />
           </g></svg
-        ><small>XUÂN • 2027</small>
-        <h2>Tết này, có em</h2>
+        ><small>XUÂN 2027</small>
+        <h2>Tết đầu tiên bên em</h2>
         <details>
-          <summary>Mở lì xì của Kìu Kìu</summary>
-          <p>Kiều yêu của anh,</p>
-          <p>
-            Chúc em năm mới ngủ thật ngon, ăn thật ngon, làm được điều em vẫn ấp
-            ủ và có thật nhiều ngày cười đến híp mắt. Chúc cả nhà mình luôn mạnh
-            khỏe, bình an.
-          </p>
-          <p>
-            Tết này anh muốn cùng em đi ngắm hoa, chụp một tấm hình thật xinh
-            rồi để dành. Mai này mỗi mùa xuân, mình lại có thêm một tấm nữa, em
-            nhé!
-          </p>
-          <p>Thương em, Phát ♡</p>
+          <summary>
+            <span>Mở lì xì của Kìu Kìu</span><span>Gấp thư lại</span>
+          </summary>
+          <article class="wish">
+            <h3>Kiều thương của anh,</h3>
+            <p>
+              Từ ngày 20 tháng 8 năm 2026, anh có thêm một thói quen. Cứ gặp
+              chuyện gì vui, anh lại nghĩ ngay đến việc kể cho em nghe. Đến Tết,
+              giữa bao nhiêu điều để ước, anh vẫn mong mình được kể em nghe
+              những chuyện nhỏ như thế thật lâu.
+            </p>
+            <p>
+              Năm mới, anh chúc em và gia đình luôn mạnh khỏe, bình an. Chúc em
+              đủ tự tin để bắt đầu điều em hằng mong, đủ kiên nhẫn để đi đến
+              cùng và đủ thương mình để nghỉ ngơi những hôm thấy mệt.
+            </p>
+            <p>
+              Tết này, mình chụp chung một tấm ảnh bên cành mai nhé. Sau này,
+              mỗi lần mở lại album, anh muốn hai đứa vẫn nhớ hôm ấy mình đã cười
+              vì điều gì.
+            </p>
+            <p class="signature">
+              Thương em thật nhiều,<br /><strong>Phát ♡</strong>
+            </p>
+          </article>
         </details>
       </section>
 
@@ -1353,7 +1562,7 @@
       </section>
 
       <section class="panel actions" id="shared">
-        <a class="btn" href="#album">Ảnh riêng trên máy ↓</a>
+        <small class="albumTag">KỶ NIỆM ĐÔI MÌNH</small>
         <h2 class="title">Album chung của Phát &amp; Kiều</h2>
         <form id="login" method="post" action="about:blank">
           <input
@@ -1401,31 +1610,11 @@
           padding: 12px;
           border-radius: 14px;
           border: 1px solid #ae6878;
-          margin: 4px;
-          max-width: 95%;
+          margin: 0;
+          max-width: 100%;
           font-size: 16px;
         }
       </style>
-      <section class="panel actions" id="album">
-        <h2 class="title">Ảnh riêng trên máy</h2>
-        <p>
-          Ảnh chỉ lưu trong trình duyệt này trên máy bạn. Hãy giữ bản gốc vì xóa
-          dữ liệu trang hoặc dùng chế độ riêng tư có thể làm mất ảnh.
-        </p>
-        <input id="photos" type="file" accept="image/*" multiple hidden />
-        <div class="gallery">
-          <button disabled class="photo" id="add">＋ Thêm ảnh</button>
-        </div>
-        <p role="status" id="status"></p>
-      </section>
-      <dialog id="viewer">
-        <button class="btn" id="copyPhoto">Chép sang album chung</button
-        ><img alt="Ảnh kỷ niệm" id="full" /><a class="btn" id="save">Tải về</a
-        ><button class="btn" id="remove">Xóa ảnh</button
-        ><button class="btn" onclick="this.closest('dialog').close()">
-          Đóng
-        </button>
-      </dialog>
 
       <section class="panel">
         <div class="quote" id="randomQuote">
@@ -1567,109 +1756,8 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") closeLetter();
       });
-      document.querySelector("details").ontoggle = (e) => {
-        if (e.target.open) sendLove();
-      };
-      let db, current;
-      const statusText = (t) => ($("status").textContent = t);
-      function write(action) {
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction("images", "readwrite");
-          const req = action(tx.objectStore("images"));
-          tx.oncomplete = () => resolve(req.result);
-          tx.onabort = () => reject(tx.error);
-        });
-      }
-      function show(file, id) {
-        const button = document.createElement("button"),
-          img = new Image();
-        img.src = URL.createObjectURL(file);
-        img.alt = "Xem ảnh kỷ niệm";
-        img.loading = "lazy";
-        button.className = "photo";
-        button.append(img);
-        $("add").after(button);
-        button.onclick = () => {
-          current = { button, id, img, file };
-          $("full").src = img.src;
-          $("save").href = img.src;
-          $("save").download = file.name || "ky-niem.jpg";
-          $("viewer").showModal();
-        };
-      }
-      const unavailable = () => {
-        $("add").disabled = true;
-        statusText(
-          "Không mở được album. Hãy cho phép trang lưu dữ liệu rồi tải lại.",
-        );
-      };
-      try {
-        const req = indexedDB.open("phat-kieu-album", 1);
-        req.onupgradeneeded = () =>
-          req.result.createObjectStore("images", { autoIncrement: true });
-        req.onerror = unavailable;
-        req.onsuccess = () => {
-          db = req.result;
-          const tx = db.transaction("images");
-          tx.onabort = unavailable;
-          tx.objectStore("images").openCursor().onsuccess = (e) => {
-            const c = e.target.result;
-            if (c) {
-              show(c.value, c.key);
-              c.continue();
-            } else $("add").disabled = false;
-          };
-        };
-      } catch {
-        unavailable();
-      }
-      $("add").onclick = () => $("photos").click();
-      $("photos").onchange = async (e) => {
-        const files = Array.from(e.target.files);
-        e.target.value = "";
-        $("add").disabled = true;
-        let count = 0;
-        statusText("Đang lưu ảnh…");
-        for (const file of files) {
-          if (!file.type.startsWith("image/") || file.type === "image/svg+xml")
-            continue;
-          const test = new Image();
-          test.src = URL.createObjectURL(file);
-          try {
-            await test.decode();
-            const id = await write((store) => store.add(file));
-            show(file, id);
-            count++;
-          } catch {
-          } finally {
-            URL.revokeObjectURL(test.src);
-          }
-        }
-        $("add").disabled = false;
-        statusText(
-          "Đã lưu " +
-            count +
-            "/" +
-            files.length +
-            " ảnh trên máy này." +
-            (count < files.length
-              ? " Kiểm tra định dạng ảnh và dung lượng trống."
-              : " Chạm vào ảnh để xem lớn."),
-        );
-      };
-      $("remove").onclick = async () => {
-        const { button, id, img } = current;
-        if (!confirm("Xóa ảnh này khỏi album trên máy?")) return;
-        try {
-          await write((store) => store.delete(id));
-          button.remove();
-          URL.revokeObjectURL(img.src);
-          $("viewer").close();
-          statusText("Đã xóa ảnh khỏi album.");
-        } catch {
-          alert("Không xóa được ảnh. Vui lòng thử lại.");
-        }
-      };
+
+      if (location.hash === "#album") $("shared").scrollIntoView();
       async function shareSite() {
         const url = new URL("./", location.href).href;
         try {
@@ -1749,10 +1837,8 @@
           session = null;
           $("login").hidden = false;
           $("account").hidden = true;
-          $("copyPhoto").style.display = "none";
-          note(
-            "Đăng nhập để xem album chung. Ảnh riêng trên máy nằm ở phần bên dưới.",
-          );
+
+          note("Chỉ Phát và Kiều có thể xem ảnh trong album này.");
         }
         async function list(reset = true) {
           if (reset) clear();
@@ -1838,7 +1924,7 @@
             form.reset();
             form.hidden = true;
             $("account").hidden = false;
-            $("copyPhoto").style.display = "inline-block";
+
             await list();
           } catch {
             note("Đăng nhập thất bại. Kiểm tra tài khoản và kết nối.");
@@ -1896,13 +1982,6 @@
           const files = [...e.target.files];
           e.target.value = "";
           upload(files);
-        };
-        $("copyPhoto").onclick = () => {
-          if (confirm("Chia sẻ ảnh này với người kia và giữ bản trên máy?")) {
-            $("viewer").close();
-            location.hash = "shared";
-            upload([current.file]);
-          }
         };
         exit();
       })();
