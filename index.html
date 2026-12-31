@@ -971,6 +971,113 @@
         }
       }
     </style>
+    <style>
+      #thoughts h2 {
+        margin: 8px 0;
+        font-size: clamp(21px, 3vw, 30px);
+        line-height: 1.35;
+      }
+      #thoughts .theme,
+      .spotifyBlock .theme {
+        border: 1px solid var(--line);
+        padding: 9px 14px;
+      }
+      #writeEntry,
+      .spotifyBlock {
+        background: #cb748115;
+        border-radius: 18px;
+        padding: clamp(12px, 2vw, 22px);
+      }
+      .spotifyBlock a {
+        color: var(--rose);
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .spotifyBlock h3 {
+        margin: 0;
+      }
+      .spotifyBlock .musicHead {
+        flex-wrap: wrap;
+      }
+      .entryControls,
+      #saveTrack,
+      .journalRow header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      #saveTrack input,
+      #entryText,
+      #entryKind {
+        font: 16px/1.5 system-ui;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        color: var(--text);
+        padding: 12px;
+        min-width: 0;
+        max-width: 100%;
+      }
+      #entryKind option {
+        background: #fff;
+        color: #391a25;
+      }
+      #saveTrack input {
+        flex: 1 1 200px;
+      }
+      #entryText {
+        resize: vertical;
+        width: 100%;
+        margin: 12px 0;
+        display: block;
+      }
+      #entryText::placeholder,
+      #saveTrack input::placeholder {
+        color: var(--muted);
+      }
+      .journalRow {
+        border-top: 1px solid var(--line);
+        margin-top: 15px;
+        padding: 16px 4px 0;
+        overflow-wrap: anywhere;
+      }
+      .journalRow p {
+        white-space: pre-wrap;
+        line-height: 1.7;
+        margin: 10px 0;
+      }
+      .journalRow small,
+      #length,
+      #entryNote,
+      #linkNote {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      #entries,
+      #spotifyList {
+        max-height: 460px;
+        overflow: auto;
+      }
+      #thoughts[hidden],
+      #thoughts [hidden],
+      .spotifyBlock [hidden] {
+        display: none;
+      }
+      @media (max-width: 540px) {
+        #saveTrack input,
+        #saveTrack button {
+          flex-basis: 100%;
+        }
+        #thoughts {
+          padding: 18px 12px;
+        }
+        .entryControls .btn {
+          width: 100%;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="stars"></div>
@@ -991,7 +1098,7 @@
         <div class="musicHead">
           <div>
             <small class="albumTag">GÓC NGHE NHẠC</small>
-            <h2>Nhạc của mình</h2>
+            <h2>Nhạc của đôi mình</h2>
           </div>
           <button class="theme" id="hideMusic">Thu gọn</button>
         </div>
@@ -999,6 +1106,39 @@
           >Đăng nhập để lưu và nghe nhạc</a
         >
         <div hidden id="musicBody">
+          <div class="spotifyBlock">
+            <div class="musicHead">
+              <h3>Gửi nhau một bài hát</h3>
+              <a
+                href="https://open.spotify.com/search"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Tìm trên Spotify ↗</a
+              >
+            </div>
+            <p class="hint">
+              Chọn Chia sẻ → Sao chép liên kết bài hát trên Spotify, rồi dán vào
+              đây. Bài hát sẽ mở trên Spotify.
+            </p>
+            <form id="saveTrack">
+              <input
+                required
+                id="songLink"
+                type="url"
+                placeholder="https://open.spotify.com/track/…"
+                aria-label="Liên kết bài hát Spotify"
+              /><input
+                id="songName"
+                maxlength="160"
+                placeholder="Tên bài hoặc lời nhắn"
+                aria-label="Tên bài hoặc lời nhắn"
+              /><button class="btn">Lưu bài hát</button>
+            </form>
+            <p role="status" id="linkNote"></p>
+            <div id="spotifyList"></div>
+            <button class="theme" id="moreLinks" hidden>Xem thêm bài</button>
+          </div>
+          <h3>Nhạc phát trên trang</h3>
           <div class="deck">
             <div class="disc" aria-hidden="true">♫</div>
             <div>
@@ -1019,12 +1159,42 @@
             accept=".mp3,.m4a,.wav,.ogg,.flac,.aac,.webm,audio/*"
           />
           <p class="hint">
-            Chỉ tài khoản của bạn nghe được. Tối đa 25 MB mỗi bài. Nên chọn MP3
-            hoặc M4A.
+            Cả hai cùng nghe được tệp đã thêm. MP3 hoặc M4A, tối đa 25 MB mỗi
+            bài.
           </p>
           <div id="musicStatus" role="status"></div>
           <div id="queue"></div>
         </div>
+      </section>
+      <section id="thoughts" hidden class="panel">
+        <small class="albumTag">CHỈ HAI ĐỨA MÌNH</small>
+        <h2>Điều ước em muốn anh thay đổi</h2>
+        <p class="hint">
+          Một điều em mong, một chuyện anh muốn kể. Những gì mình lưu ở đây, cả
+          hai đều đọc được.
+        </p>
+        <form id="writeEntry">
+          <div class="entryControls">
+            <select aria-label="Loại bài viết" id="entryKind">
+              <option value="wish">Điều ước</option>
+              <option value="diary">Nhật ký</option></select
+            ><span id="length">0 / 5000</span>
+          </div>
+          <textarea
+            id="entryText"
+            required
+            maxlength="5000"
+            rows="4"
+            placeholder="Em mong lần tới, khi mình bất đồng…"
+            aria-label="Nội dung"
+          ></textarea>
+          <div class="entryControls">
+            <span role="status" id="entryNote"></span
+            ><button class="btn">Lưu cho hai đứa</button>
+          </div>
+        </form>
+        <div id="entries"></div>
+        <button hidden class="theme" id="moreEntries">Đọc thêm</button>
       </section>
       <section class="hero">
         <div class="badge">20 • 08 • 2026 — NGÀY CHÚNG MÌNH BẮT ĐẦU ❤️</div>
@@ -1806,7 +1976,7 @@
         <button class="btn" onclick="closeLetter()">Đóng thư ❤️</button>
       </div>
     </div>
-    <script src="./music.js"></script>
+    <script src="./together.js"></script>
     <script src="./album-auth.js"></script>
     <script>
       const LOVE_START = "2026-08-20";
@@ -1987,12 +2157,19 @@
           b.remove();
           cache.delete(name);
         }
-        const musicSession = window.setupMusic ? window.setupMusic(request) : () => { $("music").onclick = () => alert("Không tải được thư viện nhạc. Vui lòng tải lại trang."); };
+        const journalSession = window.setupJournal?.(request);
+        const musicSession = window.setupMusic
+          ? window.setupMusic(request)
+          : () => {
+              $("music").onclick = () =>
+                alert("Không tải được thư viện nhạc. Vui lòng tải lại trang.");
+            };
         function applySession(next) {
           if (next && session?.id === next.user.id) return;
           version++;
           session = next ? { id: next.user.id } : null;
           musicSession(session);
+          journalSession?.(session);
           limit = 12;
           for (const n of cache.keys()) discard(n);
           $("more").style.display = "none";
