@@ -1,54 +1,1652 @@
 <!doctype html>
-<html lang="vi"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phát ❤️ Kiều | Our Love Story</title>
-<meta name="description" content="Phan Nguyễn Minh Phát ❤️ Nguyễn Thúy Kiều — câu chuyện của chúng mình.">
-<style>
-:root{--bg:#180016;--bg2:#541747;--pink:#ff477e;--rose:#ff8fab;--glass:#ffffff12;--text:#fff;--muted:#ffffffb8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 10% 5%,#ff7aa244,transparent 25%),radial-gradient(circle at 90% 20%,#7b2cbf55,transparent 30%),linear-gradient(135deg,var(--bg),var(--bg2));min-height:100vh;overflow-x:hidden}body.light{--bg:#fff4f7;--bg2:#ffdbe7;--text:#45132e;--muted:#692e4c}.stars{position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:30px 30px}.wrap{width:min(1080px,92%);margin:auto;position:relative;z-index:2}.top{display:flex;justify-content:flex-end;gap:8px;padding-top:18px}.theme,.music{border:1px solid #ffffff35;background:#ffffff12;color:var(--text);border-radius:999px;padding:9px 14px;cursor:pointer}.hero{text-align:center;padding:30px 0 45px}.badge{display:inline-block;padding:8px 15px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff12;font-size:12px;letter-spacing:1px}.heart{font-size:78px;margin:14px 0;animation:pulse 1.5s infinite;filter:drop-shadow(0 10px 25px #ff477e77)}h1{font-size:clamp(42px,9vw,88px);line-height:1;margin:0;background:linear-gradient(90deg,#fff,#ffd2e2,#fff);-webkit-background-clip:text;color:transparent}.names{font-size:clamp(18px,4vw,29px);font-weight:800;margin:16px 0}.hero p{color:var(--muted);font-size:17px}.panel{border:1px solid #ffffff2e;background:var(--glass);backdrop-filter:blur(18px);border-radius:30px;padding:30px;box-shadow:0 22px 70px #0003;margin:20px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.person{text-align:center}.avatar{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;margin:auto;background:linear-gradient(135deg,#ff8fab,#7b2cbf);font-size:38px;border:3px solid #ffffff45}.person h2{font-size:21px;margin:13px 0 7px}.person p{margin:6px;color:var(--muted)}.title{text-align:center;font-size:28px;margin:5px 0 18px}.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.unit{text-align:center;padding:20px 8px;border-radius:20px;background:#00000018;border:1px solid #ffffff20}.num{font-size:clamp(30px,6vw,52px);font-weight:900}.label{text-transform:uppercase;font-size:10px;letter-spacing:1.5px;color:var(--muted)}.love{text-align:center;font-size:20px;margin:20px 0}.date{text-align:center;color:var(--muted)}input[type=date]{padding:12px;border:0;border-radius:12px;font-size:16px}.btn{padding:12px 18px;border:0;border-radius:12px;background:var(--pink);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 22px #ff477e44;margin:5px}.btn:hover{transform:translateY(-2px)}.anniv{text-align:center}.bigdate{font-size:clamp(26px,5vw,42px);font-weight:900}.timeline{max-width:720px;margin:auto}.event{display:flex;gap:15px;margin:19px 0}.dot{min-width:14px;height:14px;margin-top:5px;border-radius:50%;background:#ff477e;box-shadow:0 0 18px #ff477e}.event h3{margin:0 0 4px}.event p{margin:0;color:var(--muted)}.letter{text-align:center}.letter p{font-size:19px;line-height:1.8;color:var(--muted);max-width:760px;margin:15px auto}.envelope{width:150px;height:100px;margin:20px auto;position:relative;background:#ff477e;border-radius:10px;cursor:pointer;box-shadow:0 15px 35px #0004}.envelope:before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,50% 55%,100% 0);background:#ff8fab}.envelope span{position:absolute;bottom:14px;left:0;right:0;font-weight:800}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.photo{aspect-ratio:1;border-radius:20px;border:2px dashed #ffffff44;display:grid;place-items:center;overflow:hidden;background:#00000015;color:var(--muted);text-align:center;padding:10px}.photo img{width:100%;height:100%;object-fit:cover}.quote{text-align:center;font-size:clamp(20px,4vw,30px);line-height:1.5;font-style:italic}.actions{text-align:center}.footer{text-align:center;color:var(--muted);padding:30px 0 60px}.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:30;padding:20px}.modal.open{display:grid}.modalbox{max-width:650px;background:linear-gradient(145deg,#4b164c,#8e285f);border:1px solid #fff3;border-radius:28px;padding:35px;text-align:center;box-shadow:0 30px 100px #0008}.modalbox p{line-height:1.8;font-size:18px}.close{float:right;border:0;background:none;color:#fff;font-size:25px;cursor:pointer}.float,.burst{position:fixed;z-index:20;pointer-events:none}.float{bottom:-40px;animation:rise linear forwards;text-shadow:0 0 14px #ff477e99}.float.side{animation-name:riseSide}.mini{position:fixed;z-index:19;pointer-events:none;font-size:18px;animation:miniFall linear forwards;filter:drop-shadow(0 0 8px #ff477e88)}.burst{font-size:22px;animation:burst .9s ease-out forwards}@keyframes pulse{50%{transform:scale(1.12)}}@keyframes rise{to{transform:translateY(-115vh) translateX(var(--drift)) rotate(360deg);opacity:0}}@keyframes riseSide{to{transform:translateY(-115vh) translateX(var(--drift)) rotate(540deg);opacity:0}}@keyframes miniFall{0%{transform:translateY(-10vh) rotate(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(110vh) translateX(var(--drift)) rotate(360deg) scale(1.15);opacity:0}}@keyframes burst{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.4);opacity:0}}@media(max-width:650px){.grid{grid-template-columns:1fr}.timer{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr 1fr}.panel{padding:22px}.btn{width:100%;margin-top:8px}.top{justify-content:center}}
-.grid input,.grid textarea,#future input,#future textarea{background:#ffffff15;color:var(--text);border:1px solid #ffffff25;outline:none}.entry,.futureCard,.milestone{background:#00000015;border:1px solid #ffffff20;border-radius:18px;padding:16px;margin:10px 0}.entry h3,.futureCard h3{margin:0 0 7px}.entry small,.futureCard small{color:var(--muted)}.danger{background:#7d173d}.locked{filter:blur(4px);user-select:none}.milestone{text-align:center}.unlocked{border-color:#ff8fab;box-shadow:0 0 20px #ff477e22}</style></head>
-<body><div class="stars"></div><div class="wrap">
-<div class="top"><button class="theme" onclick="toggleTheme()" id="theme">🌙 Tối</button><button class="music" onclick="toggleMusic()" id="music">🎵 Nhạc</button></div>
-<section class="hero"><div class="badge">20 • 08 • 2026 — NGÀY CHÚNG MÌNH BẮT ĐẦU ❤️</div><div class="heart">❤️</div><h1>Phát &amp; Kiều</h1><div class="names">Phan Nguyễn Minh Phát 💕 Nguyễn Thúy Kiều</div><p id="quote">“Gặp đúng người, bình thường cũng trở thành đặc biệt.”</p></section>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Phát ❤️ Kiều | Our Love Story</title>
+    <meta
+      name="description"
+      content="Phan Nguyễn Minh Phát ❤️ Nguyễn Thúy Kiều — câu chuyện của chúng mình."
+    />
+    <style>
+      :root {
+        --bg: #180016;
+        --bg2: #541747;
+        --pink: #ff477e;
+        --rose: #ff8fab;
+        --glass: #ffffff12;
+        --text: #fff;
+        --muted: #ffffffb8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        color: var(--text);
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        background:
+          radial-gradient(circle at 10% 5%, #ff7aa244, transparent 25%),
+          radial-gradient(circle at 90% 20%, #7b2cbf55, transparent 30%),
+          linear-gradient(135deg, var(--bg), var(--bg2));
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      body.light {
+        --bg: #fff4f7;
+        --bg2: #ffdbe7;
+        --text: #45132e;
+        --muted: #692e4c;
+      }
+      .stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.25;
+        background-image: radial-gradient(#fff 1px, transparent 1px);
+        background-size: 30px 30px;
+      }
+      .wrap {
+        width: min(1080px, 92%);
+        margin: auto;
+        position: relative;
+        z-index: 2;
+      }
+      .top {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding-top: 18px;
+      }
+      .theme,
+      .music {
+        border: 1px solid #ffffff35;
+        background: #ffffff12;
+        color: var(--text);
+        border-radius: 999px;
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+      .hero {
+        text-align: center;
+        padding: 30px 0 45px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 8px 15px;
+        border: 1px solid #ffffff35;
+        border-radius: 999px;
+        background: #ffffff12;
+        font-size: 12px;
+        letter-spacing: 1px;
+      }
+      .heart {
+        font-size: 78px;
+        margin: 14px 0;
+        animation: pulse 1.5s infinite;
+        filter: drop-shadow(0 10px 25px #ff477e77);
+      }
+      h1 {
+        font-size: clamp(42px, 9vw, 88px);
+        line-height: 1;
+        margin: 0;
+        background: linear-gradient(90deg, #fff, #ffd2e2, #fff);
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+      .names {
+        font-size: clamp(18px, 4vw, 29px);
+        font-weight: 800;
+        margin: 16px 0;
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: 17px;
+      }
+      .panel {
+        border: 1px solid #ffffff2e;
+        background: var(--glass);
+        backdrop-filter: blur(18px);
+        border-radius: 30px;
+        padding: 30px;
+        box-shadow: 0 22px 70px #0003;
+        margin: 20px 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .person {
+        text-align: center;
+      }
+      .avatar {
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        margin: auto;
+        background: linear-gradient(135deg, #ff8fab, #7b2cbf);
+        font-size: 38px;
+        border: 3px solid #ffffff45;
+      }
+      .person h2 {
+        font-size: 21px;
+        margin: 13px 0 7px;
+      }
+      .person p {
+        margin: 6px;
+        color: var(--muted);
+      }
+      .title {
+        text-align: center;
+        font-size: 28px;
+        margin: 5px 0 18px;
+      }
+      .timer {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .unit {
+        text-align: center;
+        padding: 20px 8px;
+        border-radius: 20px;
+        background: #00000018;
+        border: 1px solid #ffffff20;
+      }
+      .num {
+        font-size: clamp(30px, 6vw, 52px);
+        font-weight: 900;
+      }
+      .label {
+        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+      }
+      .love {
+        text-align: center;
+        font-size: 20px;
+        margin: 20px 0;
+      }
+      .date {
+        text-align: center;
+        color: var(--muted);
+      }
+      input[type="date"] {
+        padding: 12px;
+        border: 0;
+        border-radius: 12px;
+        font-size: 16px;
+      }
+      .btn {
+        padding: 12px 18px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--pink);
+        color: #fff;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 8px 22px #ff477e44;
+        margin: 5px;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .anniv {
+        text-align: center;
+      }
+      .bigdate {
+        font-size: clamp(26px, 5vw, 42px);
+        font-weight: 900;
+      }
+      .timeline {
+        max-width: 720px;
+        margin: auto;
+      }
+      .event {
+        display: flex;
+        gap: 15px;
+        margin: 19px 0;
+      }
+      .dot {
+        min-width: 14px;
+        height: 14px;
+        margin-top: 5px;
+        border-radius: 50%;
+        background: #ff477e;
+        box-shadow: 0 0 18px #ff477e;
+      }
+      .event h3 {
+        margin: 0 0 4px;
+      }
+      .event p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .letter {
+        text-align: center;
+      }
+      .letter p {
+        font-size: 19px;
+        line-height: 1.8;
+        color: var(--muted);
+        max-width: 760px;
+        margin: 15px auto;
+      }
+      .envelope {
+        width: 150px;
+        height: 100px;
+        margin: 20px auto;
+        position: relative;
+        background: #ff477e;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 15px 35px #0004;
+      }
+      .envelope:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        clip-path: polygon(0 0, 50% 55%, 100% 0);
+        background: #ff8fab;
+      }
+      .envelope span {
+        position: absolute;
+        bottom: 14px;
+        left: 0;
+        right: 0;
+        font-weight: 800;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .photo {
+        aspect-ratio: 1;
+        border-radius: 20px;
+        border: 2px dashed #ffffff44;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: #00000015;
+        color: var(--muted);
+        text-align: center;
+        padding: 10px;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .quote {
+        text-align: center;
+        font-size: clamp(20px, 4vw, 30px);
+        line-height: 1.5;
+        font-style: italic;
+      }
+      .actions {
+        text-align: center;
+      }
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 30px 0 60px;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: #0009;
+        display: none;
+        place-items: center;
+        z-index: 30;
+        padding: 20px;
+      }
+      .modal.open {
+        display: grid;
+      }
+      .modalbox {
+        max-width: 650px;
+        background: linear-gradient(145deg, #4b164c, #8e285f);
+        border: 1px solid #fff3;
+        border-radius: 28px;
+        padding: 35px;
+        text-align: center;
+        box-shadow: 0 30px 100px #0008;
+      }
+      .modalbox p {
+        line-height: 1.8;
+        font-size: 18px;
+      }
+      .close {
+        float: right;
+        border: 0;
+        background: none;
+        color: #fff;
+        font-size: 25px;
+        cursor: pointer;
+      }
+      .float,
+      .burst {
+        position: fixed;
+        z-index: 20;
+        pointer-events: none;
+      }
+      .float {
+        bottom: -40px;
+        animation: rise linear forwards;
+        text-shadow: 0 0 14px #ff477e99;
+      }
+      .float.side {
+        animation-name: riseSide;
+      }
+      .mini {
+        position: fixed;
+        z-index: 19;
+        pointer-events: none;
+        font-size: 18px;
+        animation: miniFall linear forwards;
+        filter: drop-shadow(0 0 8px #ff477e88);
+      }
+      .burst {
+        font-size: 22px;
+        animation: burst 0.9s ease-out forwards;
+      }
+      @keyframes pulse {
+        50% {
+          transform: scale(1.12);
+        }
+      }
+      @keyframes rise {
+        to {
+          transform: translateY(-115vh) translateX(var(--drift)) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      @keyframes riseSide {
+        to {
+          transform: translateY(-115vh) translateX(var(--drift)) rotate(540deg);
+          opacity: 0;
+        }
+      }
+      @keyframes miniFall {
+        0% {
+          transform: translateY(-10vh) rotate(0) scale(0.6);
+          opacity: 0;
+        }
+        15% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) translateX(var(--drift)) rotate(360deg)
+            scale(1.15);
+          opacity: 0;
+        }
+      }
+      @keyframes burst {
+        0% {
+          transform: translate(0, 0) scale(0.5);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(var(--x), var(--y)) scale(1.4);
+          opacity: 0;
+        }
+      }
+      @media (max-width: 650px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .timer {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .gallery {
+          grid-template-columns: 1fr 1fr;
+        }
+        .panel {
+          padding: 22px;
+        }
+        .btn {
+          width: 100%;
+          margin-top: 8px;
+        }
+        .top {
+          justify-content: center;
+        }
+      }
 
-<section class="grid"><div class="panel person"><div class="avatar">🧑🏻</div><h2>Phan Nguyễn Minh Phát</h2><p>🎂 12/05/2005</p><p>Tuổi: <strong id="ageP">—</strong></p><p>💙 Người luôn cố gắng vì tương lai của chúng mình.</p></div><div class="panel person"><div class="avatar">👩🏻</div><h2>Nguyễn Thúy Kiều</h2><p>🎂 12/04/2007</p><p>Tuổi: <strong id="ageK">—</strong></p><p>💗 Một người đặc biệt trong trái tim Phát.</p></div></section>
+      :root {
+        --pink: #b92d55;
+        --rose: #ffb7be;
+        --glass: #361d32;
+        --muted: #ebccd5;
+        --line: #ffffff24;
+      }
+      body {
+        background:
+          radial-gradient(ellipse at top, #62263e, transparent 820px), #211120;
+        line-height: 1.55;
+      }
+      body.light {
+        background: #fff5eb;
+        --glass: #fffdf8;
+        --rose: #9d2446;
+        --line: #8e304223;
+      }
+      .wrap {
+        width: min(920px, 92%);
+      }
+      .stars {
+        display: none;
+      }
+      .top {
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      .top a,
+      .theme,
+      .music {
+        color: inherit;
+        border: 1px solid var(--line);
+        text-decoration: none;
+        font: 600 14px system-ui;
+        padding: 10px 14px;
+        border-radius: 24px;
+      }
+      .top a:first-child {
+        margin-right: auto;
+        font: italic bold 24px Georgia;
+        border: 0;
+        color: var(--rose);
+      }
+      .hero {
+        padding: 48px 0 18px;
+      }
+      .badge {
+        letter-spacing: 3px;
+        color: var(--rose);
+        border: 0;
+        background: none;
+      }
+      h1,
+      .title,
+      .bigdate,
+      .num,
+      .person h2 {
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      h1 {
+        color: inherit;
+        background: none;
+        font-size: clamp(44px, 10vw, 100px);
+        margin: 15px auto;
+        letter-spacing: -0.045em;
+      }
+      em,
+      .num {
+        color: var(--rose);
+      }
+      .names {
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .hero p {
+        font: italic 20px/1.6 Georgia;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 32px #3914270c;
+        border-radius: 22px;
+      }
+      .tet {
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+        background: linear-gradient(115deg, #831027, #b52934 50%, #86142a);
+        color: #fff6dd;
+        outline: 1px solid #ffdb8680;
+        outline-offset: -9px;
+        padding: 38px 22px;
+      }
+      .tet svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 24%;
+        color: #ffda81;
+      }
+      .tet svg + svg {
+        right: 0;
+        left: auto;
+        transform: scaleX(-1);
+      }
+      .tet h2 {
+        font: normal clamp(30px, 5vw, 48px) Georgia;
+        margin: 12px 0;
+      }
+      .tet summary {
+        cursor: pointer;
+        background: #ffe0a2;
+        color: #80152b;
+        width: fit-content;
+        margin: auto;
+        padding: 11px 22px;
+        border-radius: 30px;
+        font-weight: bold;
+        list-style: none;
+      }
+      .tet p {
+        max-width: 530px;
+        margin: 20px auto 0;
+        font: 20px/1.65 Georgia;
+      }
+      .tet small {
+        letter-spacing: 4px;
+        color: #ffe3a4;
+      }
+      .timer {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .unit {
+        padding: 12px 0;
+        background: #ba637515;
+        border: 0;
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+      .modalbox {
+        color: white;
+        max-height: 90dvh;
+        overflow: auto;
+      }
+      .envelope {
+        border: none;
+        color: white;
+        background: var(--pink);
+      }
+      .photo {
+        border: 1px dashed var(--rose);
+        padding: 0;
+        position: relative;
+        cursor: pointer;
+        font: inherit;
+        min-width: 0;
+      }
+      .photo img {
+        position: absolute;
+        inset: 0;
+      }
+      dialog {
+        background: var(--glass);
+        color: var(--text);
+        border: 0;
+        border-radius: 18px;
+        text-align: center;
+        width: min(640px, 92vw);
+      }
+      dialog::backdrop {
+        background: #130918cf;
+      }
+      dialog img {
+        display: block;
+        width: 100%;
+        height: 65vh;
+        object-fit: contain;
+      }
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        width: auto;
+        margin: 5px 2px;
+        font: 600 15px system-ui;
+        border-radius: 24px;
+        box-shadow: none;
+      }
+      @media (max-width: 650px) {
+        .top {
+          gap: 4px;
+        }
+        .top > *:is(a, button) {
+          padding: 9px;
+          font-size: 13px;
+        }
+        .hero {
+          padding-top: 26px;
+        }
+        .title {
+          font-size: 24px;
+        }
+        .panel {
+          padding: 22px 14px;
+        }
+        .tet {
+          padding: 46px 18px 30px;
+        }
+        .tet svg {
+          width: 27%;
+        }
+        .grid {
+          gap: 12px;
+        }
+        .person {
+          margin: 0;
+        }
+        .names {
+          font-size: 14px;
+        }
+        .badge {
+          font-size: 10px;
+          letter-spacing: 1px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars"></div>
+    <div class="wrap">
+      <nav class="top">
+        <a href="#tet">P ♡ K</a><a href="#album">Ảnh</a><a href="#thu">Thư</a
+        ><button class="theme" onclick="toggleTheme()" id="theme">🌙 Tối</button
+        ><button class="music" onclick="toggleMusic()" id="music">
+          ♫ Nhạc
+        </button>
+      </nav>
+      <input hidden id="song" type="file" accept="audio/*" /><audio
+        id="player"
+        loop
+      ></audio>
+      <section class="hero">
+        <div class="badge">20 • 08 • 2026 — NGÀY CHÚNG MÌNH BẮT ĐẦU ❤️</div>
+        <h1>Phát <em>&amp;</em> Kiều</h1>
+        <div class="names">Phan Nguyễn Minh Phát 💕 Nguyễn Thúy Kiều</div>
+        <p id="quote">“Gặp đúng người, bình thường cũng trở thành đặc biệt.”</p>
+      </section>
 
-<section class="panel"><h2 class="title">⏳ Chúng mình đã yêu nhau</h2><div class="timer"><div class="unit"><div class="num" id="days">0</div><div class="label">Ngày</div></div><div class="unit"><div class="num" id="hours">00</div><div class="label">Giờ</div></div><div class="unit"><div class="num" id="mins">00</div><div class="label">Phút</div></div><div class="unit"><div class="num" id="secs">00</div><div class="label">Giây</div></div></div><div class="love">💞 Đã bên nhau <strong id="daysText">0 ngày</strong></div><div class="date">📅 Ngày chúng mình bắt đầu: <strong>20/08/2026</strong> ❤️<br><small style="color:var(--muted)">Đây là ngày kỷ niệm cố định của chúng mình.</small></div></section>
+      <section id="tet" class="panel tet">
+        <svg aria-hidden="true" viewBox="0 0 210 140">
+          <path
+            d="M-5 142Q50 63 194 13M73 70L91 17M60 80L109 95M21 109L27 41"
+            stroke="#602131"
+            stroke-width="5"
+            fill="none"
+          />
+          <g transform="translate(25 105) scale(1)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(66 69) scale(0.72)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(106 94) scale(1.2)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(139 42) scale(1)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(181 20) scale(0.68)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(89 22) scale(0.52)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(28 43) scale(0.8)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g></svg
+        ><svg aria-hidden="true" viewBox="0 0 210 140">
+          <path
+            d="M-5 142Q50 63 194 13M73 70L91 17M60 80L109 95M21 109L27 41"
+            stroke="#602131"
+            stroke-width="5"
+            fill="none"
+          />
+          <g transform="translate(25 105) scale(1)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(66 69) scale(0.72)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(106 94) scale(1.2)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(139 42) scale(1)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(181 20) scale(0.68)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(89 22) scale(0.52)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g>
+          <g transform="translate(28 43) scale(0.8)">
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(0)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(72)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(144)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(216)"
+              fill="currentColor"
+            />
+            <ellipse
+              cy="-11"
+              rx="9"
+              ry="12"
+              transform="rotate(288)"
+              fill="currentColor"
+            />
+            <circle r="5" fill="#ec992b" />
+          </g></svg
+        ><small>XUÂN • 2027</small>
+        <h2>Tết này, có em</h2>
+        <details>
+          <summary>Mở lì xì của Kìu Kìu</summary>
+          <p>Kiều yêu của anh,</p>
+          <p>
+            Chúc em năm mới ngủ thật ngon, ăn thật ngon, làm được điều em vẫn ấp
+            ủ và có thật nhiều ngày cười đến híp mắt. Chúc cả nhà mình luôn mạnh
+            khỏe, bình an.
+          </p>
+          <p>
+            Tết này anh muốn cùng em đi ngắm hoa, chụp một tấm hình thật xinh
+            rồi để dành. Mai này mỗi mùa xuân, mình lại có thêm một tấm nữa, em
+            nhé!
+          </p>
+          <p>Thương em, Phát ♡</p>
+        </details>
+      </section>
 
-<section class="panel anniv"><h2 class="title">🎉 Kỷ niệm 1 năm</h2><div class="bigdate">20/08/2027</div><p id="annivText">Đang tính toán...</p></section>
+      <section class="panel">
+        <h2 class="title">⏳ Chúng mình đã yêu nhau</h2>
+        <div class="timer">
+          <div class="unit">
+            <div class="num" id="days">0</div>
+            <div class="label">Ngày</div>
+          </div>
+          <div class="unit">
+            <div class="num" id="hours">00</div>
+            <div class="label">Giờ</div>
+          </div>
+          <div class="unit">
+            <div class="num" id="mins">00</div>
+            <div class="label">Phút</div>
+          </div>
+          <div class="unit">
+            <div class="num" id="secs">00</div>
+            <div class="label">Giây</div>
+          </div>
+        </div>
+        <div class="love">
+          💞 Đã bên nhau <strong id="daysText">0 ngày</strong>
+        </div>
+        <div class="date">
+          📅 Ngày chúng mình bắt đầu: <strong>20/08/2026</strong> ❤️<br /><small
+            style="color: var(--muted)"
+            >Đây là ngày kỷ niệm cố định của chúng mình.</small
+          >
+        </div>
+      </section>
 
-<section class="panel"><h2 class="title">📜 Timeline tình yêu</h2><div class="timeline"><div class="event"><div class="dot"></div><div><h3>20/08/2026 ❤️</h3><p>Ngày chính thức bắt đầu câu chuyện của Phát và Kiều.</p></div></div><div class="event"><div class="dot"></div><div><h3>Những ngày tiếp theo 🌷</h3><p>Mỗi cuộc trò chuyện, mỗi lần gặp nhau đều trở thành một kỷ niệm.</p></div></div><div class="event"><div class="dot"></div><div><h3>20/08/2027 💍</h3><p>Kỷ niệm 1 năm — một cột mốc đầu tiên của chúng mình.</p></div></div></div></section>
+      <section class="grid">
+        <div class="panel person">
+          <div class="avatar">🧑🏻</div>
+          <h2>Phan Nguyễn Minh Phát</h2>
+          <p>🎂 12/05/2005</p>
+          <p>Tuổi: <strong id="ageP">—</strong></p>
+          <p>💙 Người luôn cố gắng vì tương lai của chúng mình.</p>
+        </div>
+        <div class="panel person">
+          <div class="avatar">👩🏻</div>
+          <h2>Nguyễn Thúy Kiều</h2>
+          <p>🎂 12/04/2007</p>
+          <p>Tuổi: <strong id="ageK">—</strong></p>
+          <p>💗 Một người đặc biệt trong trái tim Phát.</p>
+        </div>
+      </section>
+      <section class="panel anniv">
+        <h2 class="title">🎉 Kỷ niệm 1 năm</h2>
+        <div class="bigdate">20/08/2027</div>
+        <p id="annivText">Đang tính toán...</p>
+      </section>
 
-<section class="panel" style="text-align:center"><div style="font-size:52px" aria-hidden="true">🎮💞</div><h2 class="title">Game cùng nhau</h2><p style="color:var(--muted);line-height:1.7">Phát và Kiều cùng điều khiển hai nhân vật, nhặt trái tim, tránh mây giông và phối hợp về đích qua 3 màn chơi thú vị.</p><a class="btn" href="./game.html" style="display:inline-block;text-decoration:none;margin-top:12px">💕 Chơi game cùng nhau</a></section>
+      <section class="panel">
+        <h2 class="title">📜 Timeline tình yêu</h2>
+        <div class="timeline">
+          <div class="event">
+            <div class="dot"></div>
+            <div>
+              <h3>20/08/2026 ❤️</h3>
+              <p>Ngày chính thức bắt đầu câu chuyện của Phát và Kiều.</p>
+            </div>
+          </div>
+          <div class="event">
+            <div class="dot"></div>
+            <div>
+              <h3>Những ngày tiếp theo 🌷</h3>
+              <p>
+                Mỗi cuộc trò chuyện, mỗi lần gặp nhau đều trở thành một kỷ niệm.
+              </p>
+            </div>
+          </div>
+          <div class="event">
+            <div class="dot"></div>
+            <div>
+              <h3>20/08/2027 💍</h3>
+              <p>Kỷ niệm 1 năm — một cột mốc đầu tiên của chúng mình.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<section class="panel letter"><h2 class="title">💌 Bức thư dành cho vợ yêu Kìu Kìu</h2><div class="envelope" onclick="openLetter()"><span>💌 MỞ THƯ</span></div><p>Nhấn vào phong bì để đọc một lời nhắn đặc biệt.</p></section>
+      <section class="panel" style="text-align: center">
+        <div style="font-size: 52px" aria-hidden="true">🎮💞</div>
+        <h2 class="title">Game cùng nhau</h2>
+        <p style="color: var(--muted); line-height: 1.7">
+          Phát và Kiều cùng điều khiển hai nhân vật, nhặt trái tim, tránh mây
+          giông và phối hợp về đích qua 3 màn chơi thú vị.
+        </p>
+        <a
+          class="btn"
+          href="./game.html"
+          style="display: inline-block; text-decoration: none; margin-top: 12px"
+          >💕 Chơi game cùng nhau</a
+        >
+      </section>
 
+      <section class="panel letter" id="thu">
+        <h2 class="title">💌 Bức thư dành cho vợ yêu Kìu Kìu</h2>
+        <button class="envelope" onclick="openLetter()">
+          <span>💌 MỞ THƯ</span>
+        </button>
+        <p>Nhấn vào phong bì để đọc một lời nhắn đặc biệt.</p>
+      </section>
 
+      <section class="panel actions" id="album">
+        <h2 class="title">Album của chúng mình</h2>
+        <p>
+          Ảnh chỉ lưu trong trình duyệt này trên máy bạn. Hãy giữ bản gốc vì xóa
+          dữ liệu trang hoặc dùng chế độ riêng tư có thể làm mất ảnh.
+        </p>
+        <input id="photos" type="file" accept="image/*" multiple hidden />
+        <div class="gallery">
+          <button disabled class="photo" id="add">＋ Thêm ảnh</button>
+        </div>
+        <p role="status" id="status"></p>
+      </section>
+      <dialog id="viewer">
+        <img alt="Ảnh kỷ niệm" id="full" /><a class="btn" id="save">Tải về</a
+        ><button class="btn" id="remove">Xóa ảnh</button
+        ><button class="btn" onclick="this.closest('dialog').close()">
+          Đóng
+        </button>
+      </dialog>
 
+      <section class="panel">
+        <div class="quote" id="randomQuote">
+          “Chỉ cần người bên cạnh vẫn là em.”
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="newQuote()">✨ Câu nói khác</button
+          ><button class="btn" onclick="sendLove()">💗 Gửi trái tim</button
+          ><button class="btn" onclick="shareSite()">📤 Chia sẻ</button>
+        </div>
+      </section>
 
+      <footer class="footer">
+        Made with ❤️ for Phát &amp; Kiều<br />© 2026 — Câu chuyện của chúng mình
+      </footer>
+    </div>
 
+    <div class="modal" id="modal">
+      <div class="modalbox">
+        <button class="close" onclick="closeLetter()">×</button>
+        <div style="font-size: 45px">💌</div>
+        <h2>Gửi vợ yêu Kìu Kìu,</h2>
+        <p>
+          Kiều à, cảm ơn em vì đã xuất hiện trong cuộc đời anh. Từ ngày
+          20/08/2026, mỗi ngày trôi qua đều có thêm một lý do để anh mỉm cười.
+          Anh không hứa mọi thứ sẽ luôn hoàn hảo, nhưng anh muốn cùng em đi qua
+          những ngày vui, những ngày khó khăn và cả những điều nhỏ bé nhất.
+        </p>
+        <p>
+          <strong
+            >Phát ❤️ Kiều — hôm nay, ngày mai và thật nhiều ngày sau
+            nữa.</strong
+          >
+        </p>
+        <button class="btn" onclick="closeLetter()">Đóng thư ❤️</button>
+      </div>
+    </div>
+    <script>
+      const LOVE_START = "2026-08-20";
+      function age(y, m, d) {
+        let n = new Date();
+        return (
+          n.getFullYear() -
+          y -
+          (n.getMonth() + 1 < m || (n.getMonth() + 1 === m && n.getDate() < d)
+            ? 1
+            : 0)
+        );
+      }
+      document.getElementById("ageP").textContent = age(2005, 5, 12);
+      document.getElementById("ageK").textContent = age(2007, 4, 12);
 
+      function update() {
+        let s = new Date(LOVE_START + "T00:00:00"),
+          n = new Date(),
+          diff = Math.max(0, n - s),
+          days = Math.floor(diff / 86400000);
+        diff %= 86400000;
+        let h = Math.floor(diff / 3600000);
+        diff %= 3600000;
+        let m = Math.floor(diff / 60000),
+          sec = Math.floor((diff % 60000) / 1000);
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = String(h).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("mins").textContent = String(m).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("secs").textContent = String(sec).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("daysText").textContent = days + " ngày";
+        let year = Math.max(2027, n.getFullYear());
+        if (n >= new Date(year, 7, 21)) year++;
+        let left = new Date(year, 7, 20) - n;
+        document.querySelector(".anniv h2").textContent =
+          "Kỷ niệm " + (year - 2026) + " năm";
+        document.querySelector(".bigdate").textContent = "20/08/" + year;
+        document.getElementById("annivText").textContent =
+          left > 0
+            ? "Còn " + Math.ceil(left / 86400000) + " ngày nữa ❤️"
+            : "Hôm nay là ngày của chúng mình!";
+      }
+      update();
+      setInterval(update, 1000);
+      function toggleTheme() {
+        document.body.classList.toggle("light");
+        document.getElementById("theme").textContent =
+          document.body.classList.contains("light") ? "☀️ Sáng" : "🌙 Tối";
+        try {
+          localStorage.setItem(
+            "theme",
+            document.body.classList.contains("light") ? "light" : "dark",
+          );
+        } catch {}
+      }
+      try {
+        if (localStorage.getItem("theme") === "light") toggleTheme();
+      } catch {}
+      function openLetter() {
+        document.getElementById("modal").classList.add("open");
+        sendLove();
+      }
+      function closeLetter() {
+        document.getElementById("modal").classList.remove("open");
+      }
+      const quotes = [
+        "“Chỉ cần người bên cạnh vẫn là em.”",
+        "“Từ ngày gặp em, những ngày bình thường cũng trở nên đáng nhớ.”",
+        "“Mình không cần đi thật nhanh, chỉ cần cùng nhau đi thật lâu.”",
+        "“Cảm ơn vì đã chọn anh giữa rất nhiều người.”",
+        "“Tình yêu đẹp nhất là khi hai người vẫn chọn nhau mỗi ngày.”",
+      ];
+      function newQuote() {
+        document.getElementById("randomQuote").textContent =
+          quotes[Math.floor(Math.random() * quotes.length)];
+      }
+      function sendLove() {
+        for (let i = 0; i < 28; i++) {
+          let e = document.createElement("div");
+          e.className = "burst";
+          e.textContent = ["❤️", "💗", "💖", "💕", "✨"][
+            Math.floor(Math.random() * 5)
+          ];
+          e.style.left = "50%";
+          e.style.top = "55%";
+          e.style.setProperty("--x", Math.random() * 600 - 300 + "px");
+          e.style.setProperty("--y", Math.random() * 600 - 300 + "px");
+          document.body.appendChild(e);
+          setTimeout(() => e.remove(), 1000);
+        }
+      }
 
-<section class="panel"><h2 class="title">📸 Góc kỷ niệm của chúng mình</h2><div class="gallery"><label class="photo">➕<br>Thêm ảnh<input id="photos" type="file" accept="image/*" multiple hidden></label><div class="photo">🌹<br>Kỷ niệm đẹp<br>của chúng mình</div><div class="photo">💖<br>Một ngày đáng nhớ<br>đang chờ được ghi lại</div></div><p style="text-align:center;color:var(--muted)">Ảnh bạn chọn được hiển thị trên thiết bị này.</p></section>
-
-<section class="panel"><div class="quote" id="randomQuote">“Chỉ cần người bên cạnh vẫn là em.”</div><div class="actions"><button class="btn" onclick="newQuote()">✨ Câu nói khác</button><button class="btn" onclick="sendLove()">💗 Gửi trái tim</button><button class="btn" onclick="shareSite()">📤 Chia sẻ</button></div></section>
-
-<footer class="footer">Made with ❤️ for Phát &amp; Kiều<br>© 2026 — Câu chuyện của chúng mình</footer></div>
-
-<div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closeLetter()">×</button><div style="font-size:45px">💌</div><h2>Gửi vợ yêu Kìu Kìu,</h2><p>Kiều à, cảm ơn em vì đã xuất hiện trong cuộc đời anh. Từ ngày 20/08/2026, mỗi ngày trôi qua đều có thêm một lý do để anh mỉm cười. Anh không hứa mọi thứ sẽ luôn hoàn hảo, nhưng anh muốn cùng em đi qua những ngày vui, những ngày khó khăn và cả những điều nhỏ bé nhất.</p><p><strong>Phát ❤️ Kiều — hôm nay, ngày mai và thật nhiều ngày sau nữa.</strong></p><button class="btn" onclick="closeLetter()">Đóng thư ❤️</button></div></div>
-<script>
-const LOVE_START='2026-08-20';
-function age(y,m,d){let n=new Date();return n.getFullYear()-y-((n.getMonth()+1<m)||(n.getMonth()+1===m&&n.getDate()<d)?1:0)}
-document.getElementById('ageP').textContent=age(2005,5,12);document.getElementById('ageK').textContent=age(2007,4,12);
-
-function update(){let s=new Date(LOVE_START+'T00:00:00'),n=new Date(),diff=Math.max(0,n-s),days=Math.floor(diff/86400000);diff%=86400000;let h=Math.floor(diff/3600000);diff%=3600000;let m=Math.floor(diff/60000),sec=Math.floor((diff%60000)/1000);document.getElementById('days').textContent=days;document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('mins').textContent=String(m).padStart(2,'0');document.getElementById('secs').textContent=String(sec).padStart(2,'0');document.getElementById('daysText').textContent=days+' ngày';let a=new Date('2027-08-20T00:00:00'),left=a-n;document.getElementById('annivText').textContent=left>0?'Còn '+Math.ceil(left/86400000)+' ngày nữa đến kỷ niệm 1 năm ❤️':'Kỷ niệm 1 năm của chúng mình đã đến rồi! 🎉'}update();setInterval(update,1000);
-function toggleTheme(){document.body.classList.toggle('light');document.getElementById('theme').textContent=document.body.classList.contains('light')?'☀️ Sáng':'🌙 Tối';localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark')}if(localStorage.getItem('theme')==='light')toggleTheme();
-function openLetter(){document.getElementById('modal').classList.add('open');sendLove()}function closeLetter(){document.getElementById('modal').classList.remove('open')}
-const quotes=['“Chỉ cần người bên cạnh vẫn là em.”','“Từ ngày gặp em, những ngày bình thường cũng trở nên đáng nhớ.”','“Mình không cần đi thật nhanh, chỉ cần cùng nhau đi thật lâu.”','“Cảm ơn vì đã chọn anh giữa rất nhiều người.”','“Tình yêu đẹp nhất là khi hai người vẫn chọn nhau mỗi ngày.”'];function newQuote(){document.getElementById('randomQuote').textContent=quotes[Math.floor(Math.random()*quotes.length)]}
-function sendLove(){for(let i=0;i<28;i++){let e=document.createElement('div');e.className='burst';e.textContent=['❤️','💗','💖','💕','✨'][Math.floor(Math.random()*5)];e.style.left='50%';e.style.top='55%';e.style.setProperty('--x',(Math.random()*600-300)+'px');e.style.setProperty('--y',(Math.random()*600-300)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}}
-function heart(){let e=document.createElement('div');e.className='float '+(Math.random()>.65?'side':'');e.textContent=['❤','💗','💖','💕','💘','💝','💞'][Math.floor(Math.random()*7)];e.style.left=Math.random()*100+'vw';e.style.fontSize=14+Math.random()*28+'px';e.style.animationDuration=4+Math.random()*5+'s';e.style.setProperty('--drift',(Math.random()*180-90)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),10000)}function heartRain(){for(let i=0;i<3;i++){let e=document.createElement('div');e.className='mini';e.textContent=['❤️','💗','💖','💕','💓','💞'][Math.floor(Math.random()*6)];e.style.left=Math.random()*100+'vw';e.style.setProperty('--drift',(Math.random()*260-130)+'px');e.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),8500)}}setInterval(heart,320);setInterval(heartRain,700);
-document.getElementById('photos').addEventListener('change',e=>{[...e.target.files].forEach(file=>{let r=new FileReader();r.onload=()=>{let d=document.createElement('div');d.className='photo';d.innerHTML='<img alt="Kỷ niệm">';d.querySelector('img').src=r.result;document.querySelector('.gallery').appendChild(d)};r.readAsDataURL(file)})});
-function shareSite(){if(navigator.share)navigator.share({title:'Phát ❤️ Kiều',text:'Câu chuyện của Phát và Kiều',url:location.href});else navigator.clipboard?.writeText(location.href).then(()=>alert('Đã sao chép link website ❤️'))}
-function toggleMusic(){alert('🎵 Bạn có thể thêm file nhạc MP3 yêu thích vào website ở bước tiếp theo.')} 
-
-</script></body></html>
+      const $ = (id) => document.getElementById(id);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLetter();
+      });
+      document.querySelector("details").ontoggle = (e) => {
+        if (e.target.open) sendLove();
+      };
+      let db, current;
+      const statusText = (t) => ($("status").textContent = t);
+      function write(action) {
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction("images", "readwrite");
+          const req = action(tx.objectStore("images"));
+          tx.oncomplete = () => resolve(req.result);
+          tx.onabort = () => reject(tx.error);
+        });
+      }
+      function show(file, id) {
+        const button = document.createElement("button"),
+          img = new Image();
+        img.src = URL.createObjectURL(file);
+        img.alt = "Xem ảnh kỷ niệm";
+        img.loading = "lazy";
+        button.className = "photo";
+        button.append(img);
+        $("add").after(button);
+        button.onclick = () => {
+          current = { button, id, img };
+          $("full").src = img.src;
+          $("save").href = img.src;
+          $("save").download = file.name || "ky-niem.jpg";
+          $("viewer").showModal();
+        };
+      }
+      const unavailable = () => {
+        $("add").disabled = true;
+        statusText(
+          "Không mở được album. Hãy cho phép trang lưu dữ liệu rồi tải lại.",
+        );
+      };
+      try {
+        const req = indexedDB.open("phat-kieu-album", 1);
+        req.onupgradeneeded = () =>
+          req.result.createObjectStore("images", { autoIncrement: true });
+        req.onerror = unavailable;
+        req.onsuccess = () => {
+          db = req.result;
+          const tx = db.transaction("images");
+          tx.onabort = unavailable;
+          tx.objectStore("images").openCursor().onsuccess = (e) => {
+            const c = e.target.result;
+            if (c) {
+              show(c.value, c.key);
+              c.continue();
+            } else $("add").disabled = false;
+          };
+        };
+      } catch {
+        unavailable();
+      }
+      $("add").onclick = () => $("photos").click();
+      $("photos").onchange = async (e) => {
+        const files = Array.from(e.target.files);
+        e.target.value = "";
+        $("add").disabled = true;
+        let count = 0;
+        statusText("Đang lưu ảnh…");
+        for (const file of files) {
+          if (!file.type.startsWith("image/") || file.type === "image/svg+xml")
+            continue;
+          const test = new Image();
+          test.src = URL.createObjectURL(file);
+          try {
+            await test.decode();
+            const id = await write((store) => store.add(file));
+            show(file, id);
+            count++;
+          } catch {
+          } finally {
+            URL.revokeObjectURL(test.src);
+          }
+        }
+        $("add").disabled = false;
+        statusText(
+          "Đã lưu " +
+            count +
+            "/" +
+            files.length +
+            " ảnh trên máy này." +
+            (count < files.length
+              ? " Kiểm tra định dạng ảnh và dung lượng trống."
+              : " Chạm vào ảnh để xem lớn."),
+        );
+      };
+      $("remove").onclick = async () => {
+        const { button, id, img } = current;
+        if (!confirm("Xóa ảnh này khỏi album trên máy?")) return;
+        try {
+          await write((store) => store.delete(id));
+          button.remove();
+          URL.revokeObjectURL(img.src);
+          $("viewer").close();
+          statusText("Đã xóa ảnh khỏi album.");
+        } catch {
+          alert("Không xóa được ảnh. Vui lòng thử lại.");
+        }
+      };
+      async function shareSite() {
+        const url = new URL("./", location.href).href;
+        try {
+          if (navigator.share)
+            return await navigator.share({ title: document.title, url });
+          await navigator.clipboard.writeText(url);
+          alert("Đã sao chép liên kết ❤️");
+        } catch (err) {
+          if (err.name !== "AbortError") prompt("Sao chép liên kết này", url);
+        }
+      }
+      const player = $("player");
+      async function toggleMusic() {
+        if (!player.src) return $("song").click();
+        if (!player.paused) return player.pause();
+        try {
+          await player.play();
+        } catch {
+          URL.revokeObjectURL(player.src);
+          player.removeAttribute("src");
+          alert("Hãy chọn tệp âm thanh khác.");
+        }
+      }
+      $("song").onchange = (e) => {
+        const f = e.target.files[0];
+        if (f) {
+          player.src = URL.createObjectURL(f);
+          toggleMusic();
+        }
+      };
+      player.onplaying = () => ($("music").textContent = "Ⅱ Dừng");
+      player.onpause = () => ($("music").textContent = "♫ Nhạc");
+    </script>
+  </body>
+</html>
