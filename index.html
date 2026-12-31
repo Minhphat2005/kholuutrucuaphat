@@ -664,7 +664,7 @@
     <div class="stars"></div>
     <div class="wrap">
       <nav class="top">
-        <a href="#tet">P ♡ K</a><a href="#album">Ảnh</a><a href="#thu">Thư</a
+        <a href="#tet">P ♡ K</a><a href="#shared">Ảnh</a><a href="#thu">Thư</a
         ><button class="theme" onclick="toggleTheme()" id="theme">🌙 Tối</button
         ><button class="music" onclick="toggleMusic()" id="music">
           ♫ Nhạc
@@ -1352,8 +1352,62 @@
         <p>Nhấn vào phong bì để đọc một lời nhắn đặc biệt.</p>
       </section>
 
+      <section class="panel actions" id="shared">
+        <a class="btn" href="#album">Ảnh riêng trên máy ↓</a>
+        <h2 class="title">Album chung của Phát &amp; Kiều</h2>
+        <form id="login" method="post" action="about:blank">
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="Email"
+            autocomplete="username"
+            aria-label="Email"
+          />
+          <input
+            type="password"
+            name="password"
+            required
+            placeholder="Mật khẩu"
+            autocomplete="current-password"
+            aria-label="Mật khẩu"
+          />
+          <button class="btn">Đăng nhập</button>
+        </form>
+        <div hidden id="account">
+          <button class="btn" id="upload">Thêm ảnh chung</button>
+          <input
+            type="file"
+            hidden
+            multiple
+            id="files"
+            accept="image/jpeg,image/png,image/webp,image/avif"
+          />
+          <button class="btn" id="refresh">Làm mới</button
+          ><button class="btn" id="logout">Đăng xuất</button>
+        </div>
+        <p role="status" id="notice"></p>
+        <div class="gallery" id="sharedPhotos"></div>
+        <button class="btn" id="more" style="display: none">Xem thêm</button>
+      </section>
+      <dialog id="preview">
+        <img id="large" alt="Kỷ niệm chung" /><a class="btn" id="download"
+          >Tải về</a
+        ><button class="btn" id="erase">Xóa ảnh chung</button
+        ><button class="btn" onclick="this.parentElement.close()">Đóng</button>
+      </dialog>
+      <style>
+        #login input {
+          padding: 12px;
+          border-radius: 14px;
+          border: 1px solid #ae6878;
+          margin: 4px;
+          max-width: 95%;
+          font-size: 16px;
+        }
+      </style>
       <section class="panel actions" id="album">
-        <h2 class="title">Album của chúng mình</h2>
+        <h2 class="title">Ảnh riêng trên máy</h2>
         <p>
           Ảnh chỉ lưu trong trình duyệt này trên máy bạn. Hãy giữ bản gốc vì xóa
           dữ liệu trang hoặc dùng chế độ riêng tư có thể làm mất ảnh.
@@ -1365,7 +1419,8 @@
         <p role="status" id="status"></p>
       </section>
       <dialog id="viewer">
-        <img alt="Ảnh kỷ niệm" id="full" /><a class="btn" id="save">Tải về</a
+        <button class="btn" id="copyPhoto">Chép sang album chung</button
+        ><img alt="Ảnh kỷ niệm" id="full" /><a class="btn" id="save">Tải về</a
         ><button class="btn" id="remove">Xóa ảnh</button
         ><button class="btn" onclick="this.closest('dialog').close()">
           Đóng
@@ -1535,7 +1590,7 @@
         button.append(img);
         $("add").after(button);
         button.onclick = () => {
-          current = { button, id, img };
+          current = { button, id, img, file };
           $("full").src = img.src;
           $("save").href = img.src;
           $("save").download = file.name || "ky-niem.jpg";
@@ -1647,6 +1702,210 @@
       };
       player.onplaying = () => ($("music").textContent = "Ⅱ Dừng");
       player.onpause = () => ($("music").textContent = "♫ Nhạc");
+      (() => {
+        const base = "https://mgybspntiyhcvrgghpyi.supabase.co",
+          key = "sb_publishable_Ms-8irqjPhlaXGWJtdmFfg_vh-IOY3t",
+          root = "/storage/v1/object/",
+          bucket = "pk-album";
+        let session,
+          position = 0,
+          version = 0;
+        const note = (t) => ($("notice").textContent = t);
+        async function request(path, body, method = body ? "POST" : "GET") {
+          const headers = { apikey: key };
+          if (session) headers.Authorization = "Bearer " + session.access_token;
+          if (body instanceof Blob) headers["Content-Type"] = body.type;
+          else if (body) {
+            headers["Content-Type"] = "application/json";
+            body = JSON.stringify(body);
+          }
+          const response = await fetch(base + path, {
+            headers,
+            method,
+            body,
+            cache: "no-store",
+          });
+          if (response.status === 401 && session) {
+            exit();
+            note("Phiên đã hết hạn. Vui lòng đăng nhập lại.");
+          }
+          if (!response.ok) throw Error("request");
+          return response;
+        }
+        function clear() {
+          version++;
+          position = 0;
+          $("preview").close();
+          $("large").removeAttribute("src");
+          $("download").removeAttribute("href");
+          $("sharedPhotos")
+            .querySelectorAll("img")
+            .forEach((img) => URL.revokeObjectURL(img.src));
+          $("sharedPhotos").replaceChildren();
+          $("more").style.display = "none";
+        }
+        function exit() {
+          clear();
+          session = null;
+          $("login").hidden = false;
+          $("account").hidden = true;
+          $("copyPhoto").style.display = "none";
+          note(
+            "Đăng nhập để xem album chung. Ảnh riêng trên máy nằm ở phần bên dưới.",
+          );
+        }
+        async function list(reset = true) {
+          if (reset) clear();
+          const v = version;
+          $("more").style.display = "none";
+          note("Đang tải ảnh…");
+          try {
+            const rows = await (
+              await request(root + "list/" + bucket, {
+                prefix: "",
+                limit: 13,
+                offset: position,
+                sortBy: { column: "created_at", order: "desc" },
+              })
+            ).json();
+            for (const row of rows.slice(0, 12)) {
+              if (v !== version) return;
+              const name = encodeURIComponent(row.name);
+              const blob = await (
+                await request(root + "authenticated/" + bucket + "/" + name)
+              ).blob();
+              if (v !== version) return;
+              const img = new Image(),
+                b = document.createElement("button");
+              img.src = URL.createObjectURL(blob);
+              img.alt = "Ảnh chung";
+              b.className = "photo";
+              b.append(img);
+              b.onclick = () => {
+                $("large").src = img.src;
+                $("download").href = img.src;
+                $("download").download = row.name;
+                $("erase").style.display = row.name.startsWith(
+                  session.user.id + "-",
+                )
+                  ? "inline-block"
+                  : "none";
+                $("erase").onclick = async () => {
+                  if (
+                    !confirm("Xóa ảnh này khỏi album chung trên mọi thiết bị?")
+                  )
+                    return;
+                  try {
+                    await request(
+                      root + bucket,
+                      { prefixes: [row.name] },
+                      "DELETE",
+                    );
+                    await list();
+                  } catch {
+                    alert("Không xóa được ảnh.");
+                  }
+                };
+                $("preview").showModal();
+              };
+              $("sharedPhotos").append(b);
+              position++;
+            }
+            if (v !== version) return;
+            $("more").style.display =
+              rows.length > 12 ? "inline-block" : "none";
+            note(
+              position
+                ? "Đang hiển thị " + position + " ảnh chung."
+                : "Chưa có ảnh chung.",
+            );
+          } catch {
+            if (v === version)
+              note("Không tải được ảnh. Kiểm tra mạng hoặc đăng nhập lại.");
+          }
+        }
+        $("login").onsubmit = async (e) => {
+          e.preventDefault();
+          const form = e.target;
+          form.querySelector("button").disabled = true;
+          try {
+            session = await (
+              await request(
+                "/auth/v1/token?grant_type=password",
+                Object.fromEntries(new FormData(form)),
+              )
+            ).json();
+            form.reset();
+            form.hidden = true;
+            $("account").hidden = false;
+            $("copyPhoto").style.display = "inline-block";
+            await list();
+          } catch {
+            note("Đăng nhập thất bại. Kiểm tra tài khoản và kết nối.");
+          } finally {
+            form.querySelector("button").disabled = false;
+          }
+        };
+        $("logout").onclick = () => {
+          request("/auth/v1/logout?scope=local", null, "POST").catch(() => {});
+          exit();
+        };
+        $("refresh").onclick = () => list();
+        $("more").onclick = () => list(false);
+        $("upload").onclick = () => $("files").click();
+        async function upload(files) {
+          const user = session;
+          let saved = 0;
+          $("upload").disabled = true;
+          note("Đang gửi ảnh…");
+          for (const f of files) {
+            if (user !== session) break;
+            if (
+              !/^image\/(jpeg|png|webp|avif)$/.test(f.type) ||
+              f.size > 15728640
+            )
+              continue;
+            try {
+              const name =
+                user.user.id +
+                "-" +
+                crypto.randomUUID() +
+                "." +
+                f.type.split("/")[1];
+              await request(root + bucket + "/" + name, f);
+              saved++;
+            } catch {}
+          }
+          $("upload").disabled = false;
+          if (user !== session) return;
+          await list();
+          if (user === session)
+            note(
+              "Đã lưu trên album chung " +
+                saved +
+                "/" +
+                files.length +
+                " ảnh. " +
+                (saved < files.length
+                  ? "Hãy giữ bản gốc. Kiểm tra đăng nhập, mạng và định dạng JPG, PNG, WebP, AVIF tối đa 15 MB."
+                  : "") +
+                $("notice").textContent,
+            );
+        }
+        $("files").onchange = (e) => {
+          const files = [...e.target.files];
+          e.target.value = "";
+          upload(files);
+        };
+        $("copyPhoto").onclick = () => {
+          if (confirm("Chia sẻ ảnh này với người kia và giữ bản trên máy?")) {
+            $("viewer").close();
+            location.hash = "shared";
+            upload([current.file]);
+          }
+        };
+        exit();
+      })();
     </script>
   </body>
 </html>
