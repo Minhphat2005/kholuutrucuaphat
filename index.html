@@ -1206,87 +1206,7 @@
         flex-shrink: 0;
       }
     </style>
-    <style>
-      #musicModes,
-      #vnForm,
-      #vnChoices {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-        flex-wrap: wrap;
-        margin: 12px 0;
-      }
-      #musicModes .theme {
-        flex: 1;
-        font-weight: 700;
-      }
-      #musicModes [aria-pressed="true"] {
-        background: var(--pink);
-        color: white;
-      }
-      #vnForm input,
-      #searchType {
-        min-width: 0;
-        background: var(--glass);
-        color: var(--text);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 12px;
-        font: 16px system-ui;
-      }
-      #vnForm input {
-        flex: 1 1 0;
-        width: 0;
-      }
-      #vnForm button {
-        width: auto;
-        margin: 0;
-      }
-      #vnForm input::placeholder {
-        color: var(--muted);
-      }
-      #searchType {
-        font-size: 14px;
-        flex: 1;
-        max-width: 100%;
-      }
-      #vnChoices button {
-        flex: auto;
-      }
-      #vnStatus {
-        font-weight: 700;
-        margin: 14px 0;
-      }
-      #vnList {
-        max-height: min(52vh, 490px);
-        overflow: auto;
-      }
-      .vnSong {
-        display: flex;
-        align-items: center;
-        padding: 14px 4px;
-        gap: 14px;
-        border-top: 1px solid var(--line);
-      }
-      .vnSong b {
-        color: var(--rose);
-        min-width: 2ch;
-        font-variant-numeric: tabular-nums;
-      }
-      .vnSong div {
-        min-width: 0;
-        overflow-wrap: anywhere;
-      }
-      .vnSong small {
-        display: block;
-        color: var(--muted);
-        margin-top: 4px;
-      }
-      #catalog[hidden],
-      #freePanel[hidden] {
-        display: none;
-      }
-    </style>
+    
   </head>
   <body>
     <div class="stars"></div>
@@ -1327,39 +1247,7 @@
           >Đăng nhập để lưu và nghe nhạc</a
         >
         <div hidden id="musicBody">
-          <div id="musicModes">
-            <button class="theme" id="vnMode" aria-pressed="true">
-              Nhạc Việt</button
-            ><button class="theme" id="freeMode" aria-pressed="false">
-              Nghe tại đây
-            </button>
-          </div>
-          <div id="catalog">
-            <form id="vnForm">
-              <input
-                id="vnQuery"
-                type="search"
-                maxlength="120"
-                placeholder="Tên bài hát hoặc ca sĩ…"
-                aria-label="Tên bài hát hoặc ca sĩ"
-              /><button class="btn">Tìm</button>
-            </form>
-            <div id="vnChoices">
-              <button class="theme" id="chartBtn">Top 50 iTunes Việt Nam</button
-              ><select id="searchType" aria-label="Tìm theo">
-                <option value="">Tất cả</option>
-                <option value="songTerm">Tên bài hát</option>
-                <option value="artistTerm">Ca sĩ</option>
-              </select>
-            </div>
-            <p class="hint">
-              Tra cứu trên iTunes Việt Nam. Bảng xếp hạng gồm cả nhạc quốc tế.
-              Bài trong mục này không phát trực tiếp trên trang.
-            </p>
-            <div id="vnStatus" role="status"></div>
-            <div id="vnList"></div>
-          </div>
-          <div id="freePanel" hidden>
+          <div id="freePanel">
             <div class="deck">
               <div class="disc" aria-hidden="true">♫</div>
               <div>
@@ -2207,7 +2095,7 @@
         <button class="btn" onclick="closeLetter()">Đóng thư ❤️</button>
       </div>
     </div>
-    <script src="./viet-player.js"></script>
+    <script src="./online-player.js"></script>
     <script src="./album-auth.js"></script>
     <script>
       const LOVE_START = "2026-08-20";
