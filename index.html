@@ -977,30 +977,16 @@
         font-size: clamp(21px, 3vw, 30px);
         line-height: 1.35;
       }
-      #thoughts .theme,
-      .spotifyBlock .theme {
+      #thoughts .theme {
         border: 1px solid var(--line);
         padding: 9px 14px;
       }
-      #writeEntry,
-      .spotifyBlock {
+      #writeEntry {
         background: #cb748115;
         border-radius: 18px;
         padding: clamp(12px, 2vw, 22px);
       }
-      .spotifyBlock a {
-        color: var(--rose);
-        font-weight: 600;
-        overflow-wrap: anywhere;
-      }
-      .spotifyBlock h3 {
-        margin: 0;
-      }
-      .spotifyBlock .musicHead {
-        flex-wrap: wrap;
-      }
       .entryControls,
-      #saveTrack,
       .journalRow header {
         display: flex;
         align-items: center;
@@ -1008,7 +994,7 @@
         gap: 10px;
         flex-wrap: wrap;
       }
-      #saveTrack input,
+      #findSong,
       #entryText {
         font: 16px/1.5 system-ui;
         background: var(--glass);
@@ -1020,7 +1006,7 @@
         max-width: 100%;
       }
 
-      #saveTrack input {
+      #findSong {
         flex: 1 1 200px;
       }
       #entryText {
@@ -1030,7 +1016,7 @@
         display: block;
       }
       #entryText::placeholder,
-      #saveTrack input::placeholder {
+      #findSong::placeholder {
         color: var(--muted);
       }
       .journalRow {
@@ -1046,26 +1032,19 @@
       }
       .journalRow small,
       #length,
-      #entryNote,
-      #linkNote {
+      #entryNote {
         color: var(--muted);
         font-size: 14px;
       }
-      #entries,
-      #spotifyList {
+      #entries {
         max-height: 460px;
         overflow: auto;
       }
       #thoughts[hidden],
-      #thoughts [hidden],
-      .spotifyBlock [hidden] {
+      #thoughts [hidden] {
         display: none;
       }
       @media (max-width: 540px) {
-        #saveTrack input,
-        #saveTrack button {
-          flex-basis: 100%;
-        }
         #thoughts {
           padding: 18px 12px;
         }
@@ -1152,6 +1131,44 @@
         }
       }
     </style>
+    <style>
+      #findSong {
+        display: block;
+        width: 100%;
+        margin: 12px 0;
+      }
+      #smallPlayer:not([hidden]) {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        margin: 12px auto;
+      }
+      #smallPlayer button {
+        color: inherit;
+        cursor: pointer;
+        font: 600 14px system-ui;
+        white-space: nowrap;
+      }
+      #reopen {
+        background: none;
+        border: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex: 1;
+        text-align: left;
+        padding: 10px 0;
+      }
+      #quickPlay {
+        border: 1px solid var(--line);
+      }
+      #queue button:first-child:hover {
+        color: var(--rose);
+      }
+    </style>
   </head>
   <body>
     <div class="stars"></div>
@@ -1176,6 +1193,10 @@
           Ước
         </button>
       </nav>
+      <div id="smallPlayer" hidden>
+        <button id="reopen" aria-label="Mở trình phát"></button
+        ><button id="quickPlay" class="theme">Tạm dừng</button>
+      </div>
       <section id="library" hidden class="panel" aria-label="Thư viện nhạc">
         <div class="musicHead">
           <div>
@@ -1188,39 +1209,6 @@
           >Đăng nhập để lưu và nghe nhạc</a
         >
         <div hidden id="musicBody">
-          <div class="spotifyBlock">
-            <div class="musicHead">
-              <h3>Gửi nhau một bài hát</h3>
-              <a
-                href="https://open.spotify.com/search"
-                rel="noopener noreferrer"
-                target="_blank"
-                >Tìm trên Spotify ↗</a
-              >
-            </div>
-            <p class="hint">
-              Chọn Chia sẻ → Sao chép liên kết bài hát trên Spotify, rồi dán vào
-              đây. Bài hát sẽ mở trên Spotify.
-            </p>
-            <form id="saveTrack">
-              <input
-                required
-                id="songLink"
-                type="url"
-                placeholder="https://open.spotify.com/track/…"
-                aria-label="Liên kết bài hát Spotify"
-              /><input
-                id="songName"
-                maxlength="160"
-                placeholder="Tên bài hoặc lời nhắn"
-                aria-label="Tên bài hoặc lời nhắn"
-              /><button class="btn">Lưu bài hát</button>
-            </form>
-            <p role="status" id="linkNote"></p>
-            <div id="spotifyList"></div>
-            <button class="theme" id="moreLinks" hidden>Xem thêm bài</button>
-          </div>
-          <h3>Nhạc phát trên trang</h3>
           <div class="deck">
             <div class="disc" aria-hidden="true">♫</div>
             <div>
@@ -1244,6 +1232,13 @@
             Cả hai cùng nghe được tệp đã thêm. MP3 hoặc M4A, tối đa 25 MB mỗi
             bài.
           </p>
+          <input
+            type="search"
+            id="findSong"
+            placeholder="Tìm bài hát trong thư viện chung"
+            aria-label="Tìm bài hát"
+          />
+          <p id="noMatch" hidden>Không tìm thấy bài hát.</p>
           <div id="musicStatus" role="status"></div>
           <div id="queue"></div>
         </div>
@@ -2059,7 +2054,7 @@
         <button class="btn" onclick="closeLetter()">Đóng thư ❤️</button>
       </div>
     </div>
-    <script src="./wishes-music.js"></script>
+    <script src="./inline-player.js"></script>
     <script src="./album-auth.js"></script>
     <script>
       const LOVE_START = "2026-08-20";
