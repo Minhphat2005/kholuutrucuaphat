@@ -1169,6 +1169,43 @@
         color: var(--rose);
       }
     </style>
+    <style>
+      #discover {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #discover input {
+        flex: 1;
+        min-width: 0;
+      }
+      #discover button {
+        width: auto;
+      }
+      #library .musicActions,
+      #suggest {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      #library .musicActions button,
+      #suggest button {
+        padding: 8px 12px;
+      }
+      #musicStatus {
+        margin: 12px 0;
+      }
+      #queue small {
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      #queue .theme {
+        flex-shrink: 0;
+      }
+    </style>
   </head>
   <body>
     <div class="stars"></div>
@@ -1217,28 +1254,29 @@
             </div>
           </div>
           <div class="musicActions">
-            <button class="btn" id="pickSongs">＋ Thêm nhạc</button
-            ><button class="theme" id="previous">Bài trước</button
-            ><button class="theme" id="nextSong">Bài sau</button>
+            <button class="theme" id="previous">‹ Bài trước</button
+            ><button class="theme" id="nextSong">Bài sau ›</button
+            ><button class="theme" id="favorites">♡ Đã lưu chung</button>
           </div>
-          <input
-            id="song"
-            hidden
-            multiple
-            type="file"
-            accept=".mp3,.m4a,.wav,.ogg,.flac,.aac,.webm,audio/*"
-          />
+          <form id="discover">
+            <input
+              id="findSong"
+              type="search"
+              required
+              maxlength="100"
+              aria-label="Tên bài hát"
+              placeholder="Nhập tên bài hoặc từ khóa…"
+            /><button class="btn">Tìm</button>
+          </form>
+          <div id="suggest">
+            <button class="theme">Piano</button>
+            <button class="theme">Guitar</button>
+            <button class="theme">Love</button>
+          </div>
           <p class="hint">
-            Cả hai cùng nghe được tệp đã thêm. MP3 hoặc M4A, tối đa 25 MB mỗi
-            bài.
+            Nhạc và âm thanh CC0 từ Openverse · Freesound. Một số kết quả là bản
+            nghe thử. Từ khóa tiếng Anh thường cho nhiều kết quả hơn.
           </p>
-          <input
-            type="search"
-            id="findSong"
-            placeholder="Tìm bài hát trong thư viện chung"
-            aria-label="Tìm bài hát"
-          />
-          <p id="noMatch" hidden>Không tìm thấy bài hát.</p>
           <div id="musicStatus" role="status"></div>
           <div id="queue"></div>
         </div>
@@ -2054,7 +2092,7 @@
         <button class="btn" onclick="closeLetter()">Đóng thư ❤️</button>
       </div>
     </div>
-    <script src="./inline-player.js"></script>
+    <script src="./online-player.js"></script>
     <script src="./album-auth.js"></script>
     <script>
       const LOVE_START = "2026-08-20";
