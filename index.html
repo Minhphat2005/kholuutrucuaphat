@@ -856,6 +856,121 @@
         }
       }
     </style>
+    <style>
+      #library {
+        padding: clamp(14px, 3vw, 28px);
+        text-align: left;
+      }
+      .musicHead,
+      .musicActions,
+      .deck,
+      .songRow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .musicHead,
+      .songRow {
+        justify-content: space-between;
+      }
+      .musicHead h2 {
+        font: 700 clamp(20px, 4vw, 27px)/1.35 system-ui;
+        margin: 4px 0 12px;
+      }
+      #library .theme {
+        border: 1px solid var(--line);
+        white-space: nowrap;
+        min-height: 42px;
+        font-size: 14px;
+      }
+      .deck {
+        padding: 15px;
+        border-radius: 18px;
+        background: linear-gradient(120deg, #611f45, #9a2848);
+        color: white;
+        gap: 22px;
+      }
+      .disc {
+        border-radius: 50%;
+        width: 90px;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle, #efbb97 26%, transparent 27%),
+          repeating-radial-gradient(#201728 0 3px, #37263b 4px 5px);
+        font-size: 20px;
+        color: #541c2e;
+        flex: none;
+      }
+      .deck > div:last-child {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      #player {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+        height: 46px;
+      }
+      .musicActions {
+        flex-wrap: wrap;
+        margin: 12px 0 0;
+      }
+      .hint,
+      #musicStatus {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      #queue {
+        max-height: 340px;
+        overflow: auto;
+        margin-top: 8px;
+      }
+      .songRow {
+        border-top: 1px solid var(--line);
+        padding: 6px;
+      }
+      .songRow button:first-child {
+        text-align: left;
+        background: transparent;
+        border: none;
+        color: inherit;
+        font: 600 16px system-ui;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+        flex: 1;
+        min-width: 0;
+        padding: 12px 0;
+      }
+      .songRow.active {
+        background: #ff819423;
+        color: var(--rose);
+      }
+      #library button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      @media (max-width: 550px) {
+        .disc {
+          display: none;
+        }
+        .deck {
+          padding: 11px;
+        }
+        .musicActions {
+          gap: 5px;
+        }
+        .musicActions button {
+          flex: auto;
+          padding: 9px;
+        }
+        .musicActions #pickSongs {
+          flex: 1 0 95%;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="stars"></div>
@@ -863,14 +978,54 @@
       <nav class="top">
         <a href="#tet">P ♡ K</a><a href="#shared">Ảnh</a><a href="#thu">Thư</a
         ><button class="theme" onclick="toggleTheme()" id="theme">🌙 Tối</button
-        ><button class="music" onclick="toggleMusic()" id="music">
+        ><button
+          class="music"
+          aria-expanded="false"
+          aria-controls="library"
+          id="music"
+        >
           ♫ Nhạc
         </button>
       </nav>
-      <input hidden id="song" type="file" accept="audio/*" /><audio
-        id="player"
-        loop
-      ></audio>
+      <section id="library" hidden class="panel" aria-label="Thư viện nhạc">
+        <div class="musicHead">
+          <div>
+            <small class="albumTag">GÓC NGHE NHẠC</small>
+            <h2>Nhạc của mình</h2>
+          </div>
+          <button class="theme" id="hideMusic">Thu gọn</button>
+        </div>
+        <a id="musicLogin" class="btn" href="#shared"
+          >Đăng nhập để lưu và nghe nhạc</a
+        >
+        <div hidden id="musicBody">
+          <div class="deck">
+            <div class="disc" aria-hidden="true">♫</div>
+            <div>
+              <strong id="trackTitle">Chọn bài để nghe</strong
+              ><audio controls preload="metadata" id="player"></audio>
+            </div>
+          </div>
+          <div class="musicActions">
+            <button class="btn" id="pickSongs">＋ Thêm nhạc</button
+            ><button class="theme" id="previous">Bài trước</button
+            ><button class="theme" id="nextSong">Bài sau</button>
+          </div>
+          <input
+            id="song"
+            hidden
+            multiple
+            type="file"
+            accept=".mp3,.m4a,.wav,.ogg,.flac,.aac,.webm,audio/*"
+          />
+          <p class="hint">
+            Chỉ tài khoản của bạn nghe được. Tối đa 25 MB mỗi bài. Nên chọn MP3
+            hoặc M4A.
+          </p>
+          <div id="musicStatus" role="status"></div>
+          <div id="queue"></div>
+        </div>
+      </section>
       <section class="hero">
         <div class="badge">20 • 08 • 2026 — NGÀY CHÚNG MÌNH BẮT ĐẦU ❤️</div>
         <h1>Phát <em>&amp;</em> Kiều</h1>
@@ -1651,6 +1806,7 @@
         <button class="btn" onclick="closeLetter()">Đóng thư ❤️</button>
       </div>
     </div>
+    <script src="./music.js"></script>
     <script src="./album-auth.js"></script>
     <script>
       const LOVE_START = "2026-08-20";
@@ -1769,27 +1925,6 @@
           if (err.name !== "AbortError") prompt("Sao chép liên kết này", url);
         }
       }
-      const player = $("player");
-      async function toggleMusic() {
-        if (!player.src) return $("song").click();
-        if (!player.paused) return player.pause();
-        try {
-          await player.play();
-        } catch {
-          URL.revokeObjectURL(player.src);
-          player.removeAttribute("src");
-          alert("Hãy chọn tệp âm thanh khác.");
-        }
-      }
-      $("song").onchange = (e) => {
-        const f = e.target.files[0];
-        if (f) {
-          player.src = URL.createObjectURL(f);
-          toggleMusic();
-        }
-      };
-      player.onplaying = () => ($("music").textContent = "Ⅱ Dừng");
-      player.onpause = () => ($("music").textContent = "♫ Nhạc");
       (() => {
         const base = "https://mgybspntiyhcvrgghpyi.supabase.co",
           key = "sb_publishable_Ms-8irqjPhlaXGWJtdmFfg_vh-IOY3t",
@@ -1852,10 +1987,12 @@
           b.remove();
           cache.delete(name);
         }
+        const musicSession = window.setupMusic ? window.setupMusic(request) : () => { $("music").onclick = () => alert("Không tải được thư viện nhạc. Vui lòng tải lại trang."); };
         function applySession(next) {
           if (next && session?.id === next.user.id) return;
           version++;
           session = next ? { id: next.user.id } : null;
+          musicSession(session);
           limit = 12;
           for (const n of cache.keys()) discard(n);
           $("more").style.display = "none";
