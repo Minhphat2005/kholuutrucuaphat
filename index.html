@@ -785,7 +785,7 @@
       #sharedPhotos button:only-child img {
         object-fit: contain;
       }
-      #refresh,
+
       #logout {
         background: transparent;
         color: var(--text);
@@ -1592,8 +1592,7 @@
             id="files"
             accept="image/jpeg,image/png,image/webp,image/avif"
           />
-          <button class="btn" id="refresh">Làm mới</button
-          ><button class="btn" id="logout">Đăng xuất</button>
+          <button class="btn" id="logout">Đăng xuất</button>
         </div>
         <p role="status" id="notice"></p>
         <div class="gallery" id="sharedPhotos"></div>
@@ -1652,6 +1651,7 @@
         <button class="btn" onclick="closeLetter()">Đóng thư ❤️</button>
       </div>
     </div>
+    <script src="./album-auth.js"></script>
     <script>
       const LOVE_START = "2026-08-20";
       function age(y, m, d) {
@@ -1795,13 +1795,34 @@
           key = "sb_publishable_Ms-8irqjPhlaXGWJtdmFfg_vh-IOY3t",
           root = "/storage/v1/object/",
           bucket = "pk-album";
-        let session,
-          position = 0,
-          version = 0;
+        let session = null,
+          version = 0,
+          limit = 12,
+          busy = false,
+          pending = false,
+          selected = null;
+        const cache = new Map();
+        const auth = new window.AlbumAuth({
+          url: base + "/auth/v1",
+          headers: { apikey: key, Authorization: "Bearer " + key },
+          storageKey: "pk-album-session-v1",
+          detectSessionInUrl: false,
+          persistSession: true,
+          autoRefreshToken: true,
+        });
         const note = (t) => ($("notice").textContent = t);
         async function request(path, body, method = body ? "POST" : "GET") {
           const headers = { apikey: key };
-          if (session) headers.Authorization = "Bearer " + session.access_token;
+          const owner = session;
+          const { data, error } = await auth.getSession();
+          if (
+            error ||
+            !owner ||
+            owner !== session ||
+            data.session?.user.id !== owner.id
+          )
+            throw Error("session");
+          headers.Authorization = "Bearer " + data.session.access_token;
           if (body instanceof Blob) headers["Content-Type"] = body.type;
           else if (body) {
             headers["Content-Type"] = "application/json";
@@ -1813,49 +1834,73 @@
             body,
             cache: "no-store",
           });
-          if (response.status === 401 && session) {
-            exit();
-            note("Phiên đã hết hạn. Vui lòng đăng nhập lại.");
-          }
+          if (owner !== session) throw Error("changed");
           if (!response.ok) throw Error("request");
           return response;
         }
-        function clear() {
-          version++;
-          position = 0;
-          $("preview").close();
-          $("large").removeAttribute("src");
-          $("download").removeAttribute("href");
-          $("sharedPhotos")
-            .querySelectorAll("img")
-            .forEach((img) => URL.revokeObjectURL(img.src));
-          $("sharedPhotos").replaceChildren();
-          $("more").style.display = "none";
-        }
-        function exit() {
-          clear();
-          session = null;
-          $("login").hidden = false;
-          $("account").hidden = true;
 
-          note("Chỉ Phát và Kiều có thể xem ảnh trong album này.");
+        function discard(name) {
+          if (name === selected) {
+            $("preview").close();
+            selected = null;
+            $("large").removeAttribute("src");
+            $("download").removeAttribute("href");
+            $("erase").onclick = null;
+          }
+          const b = cache.get(name);
+          URL.revokeObjectURL(b.firstChild.src);
+          b.remove();
+          cache.delete(name);
         }
-        async function list(reset = true) {
-          if (reset) clear();
-          const v = version;
+        function applySession(next) {
+          if (next && session?.id === next.user.id) return;
+          version++;
+          session = next ? { id: next.user.id } : null;
+          limit = 12;
+          for (const n of cache.keys()) discard(n);
           $("more").style.display = "none";
-          note("Đang tải ảnh…");
+          $("login").hidden = !!session;
+          $("account").hidden = !session;
+          if (!session) {
+            note(
+              "Chỉ đăng nhập trên thiết bị tin cậy. Trình duyệt sẽ ghi nhớ đăng nhập.",
+            );
+            return;
+          }
+          note("Đang tải album…");
+          setTimeout(() => list(true), 0);
+        }
+        async function list(force = false) {
+          if (!session) return;
+          if (busy) {
+            if (force) pending = true;
+            return;
+          }
+          if (!force && (document.hidden || $("upload").disabled)) return;
+          busy = true;
+          const v = version;
           try {
             const rows = await (
               await request(root + "list/" + bucket, {
                 prefix: "",
-                limit: 13,
-                offset: position,
+                limit: limit + 1,
+                offset: 0,
                 sortBy: { column: "created_at", order: "desc" },
               })
             ).json();
-            for (const row of rows.slice(0, 12)) {
+            if (v !== version) return;
+            const visible = rows.slice(0, limit),
+              names = visible.map((r) => r.name);
+            const changed =
+              names.join() !==
+              Array.from(
+                $("sharedPhotos").children,
+                (b) => b.dataset.photo,
+              ).join();
+            for (const n of cache.keys()) if (!names.includes(n)) discard(n);
+            for (const row of visible) {
               if (v !== version) return;
+              if (cache.has(row.name)) continue;
               const name = encodeURIComponent(row.name);
               const blob = await (
                 await request(root + "authenticated/" + bucket + "/" + name)
@@ -1871,9 +1916,7 @@
                 $("large").src = img.src;
                 $("download").href = img.src;
                 $("download").download = row.name;
-                $("erase").style.display = row.name.startsWith(
-                  session.user.id + "-",
-                )
+                $("erase").style.display = row.name.startsWith(session.id + "-")
                   ? "inline-block"
                   : "none";
                 $("erase").onclick = async () => {
@@ -1887,57 +1930,84 @@
                       { prefixes: [row.name] },
                       "DELETE",
                     );
-                    await list();
+                    await list(true);
                   } catch {
                     alert("Không xóa được ảnh.");
                   }
                 };
+                selected = row.name;
                 $("preview").showModal();
               };
-              $("sharedPhotos").append(b);
-              position++;
+
+              b.dataset.photo = row.name;
+              cache.set(row.name, b);
             }
             if (v !== version) return;
+            if (changed)
+              $("sharedPhotos").replaceChildren(
+                ...names.map((n) => cache.get(n)),
+              );
             $("more").style.display =
-              rows.length > 12 ? "inline-block" : "none";
-            note(
-              position
-                ? "Đang hiển thị " + position + " ảnh chung."
-                : "Chưa có ảnh chung.",
-            );
+              rows.length > limit ? "inline-block" : "none";
+            if (changed || force || $("notice").textContent.includes("kết nối"))
+              note(
+                names.length
+                  ? "Đang hiển thị " +
+                      names.length +
+                      " ảnh chung · Tự động cập nhật"
+                  : "Album chưa có ảnh. Hãy thêm kỷ niệm đầu tiên nhé!",
+              );
           } catch {
-            if (v === version)
-              note("Không tải được ảnh. Kiểm tra mạng hoặc đăng nhập lại.");
+            if (v === version) note("Chưa thể kết nối album. Đang tự thử lại…");
+          } finally {
+            busy = false;
+            if (pending) {
+              pending = false;
+              list(true);
+            }
           }
         }
+        auth.onAuthStateChange((event, next) => {
+          if (event === "INITIAL_SESSION" || event === "SIGNED_OUT" || next)
+            applySession(next);
+        });
         $("login").onsubmit = async (e) => {
           e.preventDefault();
           const form = e.target;
           form.querySelector("button").disabled = true;
           try {
-            session = await (
-              await request(
-                "/auth/v1/token?grant_type=password",
-                Object.fromEntries(new FormData(form)),
-              )
-            ).json();
+            const { error } = await auth.signInWithPassword(
+              Object.fromEntries(new FormData(form)),
+            );
+            if (error) throw error;
             form.reset();
-            form.hidden = true;
-            $("account").hidden = false;
-
-            await list();
           } catch {
-            note("Đăng nhập thất bại. Kiểm tra tài khoản và kết nối.");
+            note("Đăng nhập thất bại. Kiểm tra tài khoản và mạng.");
           } finally {
             form.querySelector("button").disabled = false;
           }
         };
-        $("logout").onclick = () => {
-          request("/auth/v1/logout?scope=local", null, "POST").catch(() => {});
-          exit();
+        $("logout").onclick = async () => {
+          $("logout").disabled = true;
+          try {
+            const { error } = await auth.signOut({ scope: "local" });
+            if (error) throw error;
+          } catch {
+            note("Chưa đăng xuất được. Hãy kiểm tra mạng rồi thử lại.");
+          } finally {
+            $("logout").disabled = false;
+          }
         };
-        $("refresh").onclick = () => list();
-        $("more").onclick = () => list(false);
+        $("more").onclick = () => {
+          limit += 12;
+          list(true);
+        };
+        setInterval(() => list(), 6000);
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) list();
+        });
+        window.addEventListener("online", () => list(true));
+        window.addEventListener("pageshow", () => list());
         $("upload").onclick = () => $("files").click();
         async function upload(files) {
           const user = session;
@@ -1953,7 +2023,7 @@
               continue;
             try {
               const name =
-                user.user.id +
+                user.id +
                 "-" +
                 crypto.randomUUID() +
                 "." +
@@ -1964,7 +2034,7 @@
           }
           $("upload").disabled = false;
           if (user !== session) return;
-          await list();
+          await list(true);
           if (user === session)
             note(
               "Đã lưu trên album chung " +
@@ -1983,7 +2053,6 @@
           e.target.value = "";
           upload(files);
         };
-        exit();
       })();
     </script>
   </body>
