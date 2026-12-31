@@ -1009,8 +1009,7 @@
         flex-wrap: wrap;
       }
       #saveTrack input,
-      #entryText,
-      #entryKind {
+      #entryText {
         font: 16px/1.5 system-ui;
         background: var(--glass);
         border: 1px solid var(--line);
@@ -1020,10 +1019,7 @@
         min-width: 0;
         max-width: 100%;
       }
-      #entryKind option {
-        background: #fff;
-        color: #391a25;
-      }
+
       #saveTrack input {
         flex: 1 1 200px;
       }
@@ -1078,6 +1074,84 @@
         }
       }
     </style>
+    <style>
+      #thoughts {
+        margin: auto;
+        padding: 22px;
+        width: min(460px, 92vw);
+        max-height: 88dvh;
+        overflow: auto;
+        text-align: left;
+        border: 1px solid var(--line);
+      }
+      #thoughts h2 {
+        font-size: 21px;
+        margin: 0;
+      }
+      #thoughts #closeWish {
+        font-size: 22px;
+        line-height: 1;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+      }
+      #thoughts #writeEntry {
+        background: none;
+        padding: 0;
+      }
+      #entryText {
+        background: #ba738314;
+      }
+      #viewWishes {
+        background: none;
+        border: 0;
+        color: var(--rose);
+        cursor: pointer;
+        font: 600 14px system-ui;
+        padding: 10px 0;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      #thoughts .btn {
+        padding: 11px 30px;
+      }
+      #entryNote:empty {
+        display: none;
+      }
+      #entries {
+        max-height: 36dvh;
+      }
+      #moreEntries {
+        margin-top: 12px;
+      }
+      @media (max-width: 520px) {
+        nav.top > :is(a, button) {
+          padding: 9px 8px;
+          font-size: 13px;
+        }
+        nav.top a:first-child {
+          font-size: 16px;
+          padding: 0;
+        }
+        #thoughts .btn {
+          width: auto;
+        }
+        #thoughts {
+          padding: 16px;
+        }
+      }
+      @media (max-width: 395px) {
+        nav.top a:first-child {
+          display: none;
+        }
+        nav.top {
+          justify-content: space-between;
+        }
+        nav.top > :is(a, button) {
+          padding: 9px 7px;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="stars"></div>
@@ -1092,6 +1166,14 @@
           id="music"
         >
           ♫ Nhạc
+        </button>
+        <button
+          id="wishBtn"
+          class="theme"
+          aria-haspopup="dialog"
+          aria-controls="thoughts"
+        >
+          Ước
         </button>
       </nav>
       <section id="library" hidden class="panel" aria-label="Thư viện nhạc">
@@ -1166,36 +1248,37 @@
           <div id="queue"></div>
         </div>
       </section>
-      <section id="thoughts" hidden class="panel">
-        <small class="albumTag">CHỈ HAI ĐỨA MÌNH</small>
-        <h2>Điều ước em muốn anh thay đổi</h2>
-        <p class="hint">
-          Một điều em mong, một chuyện anh muốn kể. Những gì mình lưu ở đây, cả
-          hai đều đọc được.
-        </p>
+      <dialog id="thoughts" aria-labelledby="wishTitle">
+        <div class="entryControls">
+          <h2 id="wishTitle">Điều ước của mình</h2>
+          <button id="closeWish" aria-label="Đóng" class="theme">×</button>
+        </div>
         <form id="writeEntry">
-          <div class="entryControls">
-            <select aria-label="Loại bài viết" id="entryKind">
-              <option value="wish">Điều ước</option>
-              <option value="diary">Nhật ký</option></select
-            ><span id="length">0 / 5000</span>
-          </div>
           <textarea
             id="entryText"
             required
             maxlength="5000"
             rows="4"
-            placeholder="Em mong lần tới, khi mình bất đồng…"
-            aria-label="Nội dung"
+            placeholder="Mình ước…"
+            aria-label="Điều ước"
           ></textarea>
           <div class="entryControls">
-            <span role="status" id="entryNote"></span
-            ><button class="btn">Lưu cho hai đứa</button>
+            <button
+              type="button"
+              id="viewWishes"
+              aria-expanded="false"
+              aria-controls="savedWishes"
+            >
+              Xem điều ước</button
+            ><button class="btn" type="submit">Lưu</button>
           </div>
         </form>
-        <div id="entries"></div>
-        <button hidden class="theme" id="moreEntries">Đọc thêm</button>
-      </section>
+        <p role="status" id="entryNote"></p>
+        <div hidden id="savedWishes">
+          <div id="entries"></div>
+          <button hidden class="theme" id="moreEntries">Xem thêm</button>
+        </div>
+      </dialog>
       <section class="hero">
         <div class="badge">20 • 08 • 2026 — NGÀY CHÚNG MÌNH BẮT ĐẦU ❤️</div>
         <h1>Phát <em>&amp;</em> Kiều</h1>
@@ -1976,7 +2059,7 @@
         <button class="btn" onclick="closeLetter()">Đóng thư ❤️</button>
       </div>
     </div>
-    <script src="./together.js"></script>
+    <script src="./wishes-music.js"></script>
     <script src="./album-auth.js"></script>
     <script>
       const LOVE_START = "2026-08-20";
